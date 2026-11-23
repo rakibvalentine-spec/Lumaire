@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-amber-primary: #B8610F;
+    --color-amber-light: #D98324;
+    --color-amber-dark: #8F4A08;
+    --color-deep-brown: #4A2508;
+    --color-cream: #FFF3EA;
+    --color-soft-white: #F7F6F4;
+    --color-text: #141414;
+    --color-muted: #6B6B6B;
+    --color-border-gold: #E3B77A;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFF3EA;
+    color: #141414;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.amber-gradient {
+  background: linear-gradient(135deg, #D98324 0%, #B8610F 52%, #8F4A08 100%);
+}
+
+.shadow-luxury {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

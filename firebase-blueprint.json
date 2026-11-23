@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "A beauty or wellness treatment offered by Lumière Beauty Studio.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": ["Haircut & Styling", "Facial & Skincare", "Nails & Manicure", "Brows & Lashes"]
+        },
+        "price": { "type": "number" },
+        "priceSuffix": { "type": "string", "maxLength": 4 },
+        "durationMinutes": { "type": "number" },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "price", "priceSuffix", "durationMinutes", "description", "imageUrl", "active", "order", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "A stylist, esthetician, or specialist at Lumière Beauty Studio.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 400 },
+        "photoUrl": { "type": "string", "maxLength": 600 },
+        "serviceIds": { "type": "array" },
+        "workingDays": { "type": "array" },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "bio", "photoUrl", "serviceIds", "workingDays", "active", "order", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "An editorial studio or treatment photograph displayed in the public gallery.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "imageUrl", "order", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A customer testimonial displayed on the studio website when approved.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "serviceName": { "type": "string", "maxLength": 100 },
+        "dateLabel": { "type": "string", "maxLength": 40 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "rating", "comment", "serviceName", "dateLabel", "approved", "createdAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Private customer appointment record containing PII. Readable and mutable only by authenticated admins.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "pattern": "^LUM-[A-Z0-9]+$", "maxLength": 20 },
+        "serviceId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "serviceName": { "type": "string", "maxLength": 100 },
+        "servicePrice": { "type": "number" },
+        "servicePriceSuffix": { "type": "string", "maxLength": 4 },
+        "serviceDuration": { "type": "number" },
+        "staffId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "staffName": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$", "maxLength": 5 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "customerEmail": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "lookupKey": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode", "serviceId", "serviceName", "servicePrice", "servicePriceSuffix",
+        "serviceDuration", "staffId", "staffName", "date", "time", "customerName",
+        "customerPhone", "customerEmail", "notes", "status", "lookupKey", "createdAt", "updatedAt"
+      ]
+    },
+    "BookingLookup": {
+      "title": "BookingLookup",
+      "description": "Non-PII appointment status record keyed by SHA-256 hash of referenceCode + customerEmail for safe self-service lookup.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "pattern": "^LUM-[A-Z0-9]+$", "maxLength": 20 },
+        "serviceName": { "type": "string", "maxLength": 100 },
+        "servicePrice": { "type": "number" },
+        "servicePriceSuffix": { "type": "string", "maxLength": 4 },
+        "serviceDuration": { "type": "number" },
+        "staffName": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$", "maxLength": 5 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode", "serviceName", "servicePrice", "servicePriceSuffix",
+        "serviceDuration", "staffName", "date", "time", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "Slot": {
+      "title": "Slot",
+      "description": "Non-PII reserved time-slot lock document keyed by {date}_{hhmm}_{staffId} to prevent double booking.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$", "maxLength": 5 },
+        "staffId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "bookingRef": { "type": "string", "pattern": "^LUM-[A-Z0-9]+$", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "time", "staffId", "bookingRef", "createdAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Public studio configuration including hours, blocked dates, contact info, and promo banner toggle.",
+      "type": "object",
+      "properties": {
+        "studioName": { "type": "string", "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "instagram": { "type": "string", "maxLength": 80 },
+        "website": { "type": "string", "maxLength": 120 },
+        "slotIntervalMinutes": { "type": "number" },
+        "minNoticeHours": { "type": "number" },
+        "promoCardEnabled": { "type": "boolean" },
+        "promoBadge": { "type": "string", "maxLength": 30 },
+        "promoTitle": { "type": "string", "maxLength": 80 },
+        "promoSubtitle": { "type": "string", "maxLength": 120 },
+        "blockedDates": { "type": "array" },
+        "hours": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studioName", "tagline", "address", "phone", "email", "instagram", "website",
+        "slotIntervalMinutes", "minNoticeHours", "promoCardEnabled", "promoBadge",
+        "promoTitle", "promoSubtitle", "blockedDates", "hours", "updatedAt"
+      ]
+    },
+    "Subscriber": {
+      "title": "Subscriber",
+      "description": "Newsletter email subscriber collected from the website footer.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized studio administrator document keyed by Firebase Auth UID. Managed only via Firebase Console.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Salon service catalog items."
+    },
+    "/team/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Salon team members and schedules."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Gallery image URLs and metadata."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews; public can read only approved reviews."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer appointment bookings containing PII; admin-only read/update/delete."
+    },
+    "/booking_lookups/{lookupId}": {
+      "schema": { "$ref": "#/entities/BookingLookup" },
+      "description": "Non-PII hashed lookup records for customer self-service status checking."
+    },
+    "/slots/{slotId}": {
+      "schema": { "$ref": "#/entities/Slot" },
+      "description": "Non-PII time slot locks preventing double booking."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Single public settings document at settings/public."
+    },
+    "/subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/Subscriber" },
+      "description": "Newsletter email subscribers."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Admin authorization documents keyed by UID; immutable from client."
+    }
+  }
+}

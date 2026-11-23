@@ -1,0 +1,8 @@
+{
+  "name": "Lumière Beauty Studio",
+  "description": "Luxury beauty salon, wellness studio, and online appointment booking platform in Los Angeles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

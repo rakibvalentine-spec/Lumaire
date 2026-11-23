@@ -1,0 +1,325 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 120
+        && email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isValidDateStr(d) {
+      return d is string && d.size() == 10 && d.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidTimeStr(t) {
+      return t is string && t.size() == 5 && t.matches('^\\d{2}:\\d{2}$');
+    }
+
+    // --- Validation Blueprints ---
+    function isValidService(data) {
+      return data.keys().hasAll([
+          'name', 'category', 'price', 'priceSuffix', 'durationMinutes',
+          'description', 'imageUrl', 'active', 'order', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'category', 'price', 'priceSuffix', 'durationMinutes',
+          'description', 'imageUrl', 'active', 'order', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.category in ['Haircut & Styling', 'Facial & Skincare', 'Nails & Manicure', 'Brows & Lashes']
+        && data.price is number && data.price >= 0 && data.price <= 10000
+        && data.priceSuffix is string && data.priceSuffix.size() <= 4
+        && data.durationMinutes is number && data.durationMinutes >= 10 && data.durationMinutes <= 480
+        && data.description is string && data.description.size() <= 400
+        && data.imageUrl is string && data.imageUrl.size() <= 600
+        && data.active is bool
+        && data.order is number && data.order >= 0 && data.order <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTeamMember(data) {
+      return data.keys().hasAll([
+          'name', 'role', 'bio', 'photoUrl', 'serviceIds', 'workingDays',
+          'active', 'order', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'role', 'bio', 'photoUrl', 'serviceIds', 'workingDays',
+          'active', 'order', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.role is string && data.role.size() >= 2 && data.role.size() <= 80
+        && data.bio is string && data.bio.size() <= 400
+        && data.photoUrl is string && data.photoUrl.size() <= 600
+        && data.serviceIds is list && data.serviceIds.size() <= 50
+        && (data.serviceIds.size() == 0 || data.serviceIds[0] is string)
+        && data.workingDays is list && data.workingDays.size() <= 7
+        && (data.workingDays.size() == 0 || data.workingDays[0] is number)
+        && data.active is bool
+        && data.order is number && data.order >= 0 && data.order <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll(['title', 'category', 'imageUrl', 'order', 'createdAt'])
+        && data.keys().hasOnly(['title', 'category', 'imageUrl', 'order', 'createdAt'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 600
+        && data.order is number && data.order >= 0 && data.order <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['clientName', 'rating', 'comment', 'serviceName', 'dateLabel', 'approved', 'createdAt'])
+        && data.keys().hasOnly(['clientName', 'rating', 'comment', 'serviceName', 'dateLabel', 'approved', 'createdAt'])
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 80
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 5 && data.comment.size() <= 600
+        && data.serviceName is string && data.serviceName.size() >= 1 && data.serviceName.size() <= 100
+        && data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40
+        && data.approved is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBookingShape(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'serviceId', 'serviceName', 'servicePrice', 'servicePriceSuffix',
+          'serviceDuration', 'staffId', 'staffName', 'date', 'time', 'customerName',
+          'customerPhone', 'customerEmail', 'notes', 'status', 'lookupKey', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode', 'serviceId', 'serviceName', 'servicePrice', 'servicePriceSuffix',
+          'serviceDuration', 'staffId', 'staffName', 'date', 'time', 'customerName',
+          'customerPhone', 'customerEmail', 'notes', 'status', 'lookupKey', 'createdAt', 'updatedAt'
+        ])
+        && data.referenceCode is string && data.referenceCode.size() >= 6 && data.referenceCode.size() <= 20
+        && data.referenceCode.matches('^LUM-[A-Z0-9]+$')
+        && isValidId(data.serviceId)
+        && data.serviceName is string && data.serviceName.size() >= 1 && data.serviceName.size() <= 100
+        && data.servicePrice is number && data.servicePrice >= 0 && data.servicePrice <= 10000
+        && data.servicePriceSuffix is string && data.servicePriceSuffix.size() <= 4
+        && data.serviceDuration is number && data.serviceDuration >= 10 && data.serviceDuration <= 480
+        && isValidId(data.staffId)
+        && data.staffName is string && data.staffName.size() >= 1 && data.staffName.size() <= 80
+        && isValidDateStr(data.date)
+        && isValidTimeStr(data.time)
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100
+        && data.customerPhone is string && data.customerPhone.size() >= 7 && data.customerPhone.size() <= 30
+        && isValidEmail(data.customerEmail)
+        && data.notes is string && data.notes.size() <= 500
+        && data.status in ['pending', 'confirmed', 'completed', 'cancelled']
+        && isValidId(data.lookupKey)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBookingLookup(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'serviceName', 'servicePrice', 'servicePriceSuffix',
+          'serviceDuration', 'staffName', 'date', 'time', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode', 'serviceName', 'servicePrice', 'servicePriceSuffix',
+          'serviceDuration', 'staffName', 'date', 'time', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.referenceCode is string && data.referenceCode.size() >= 6 && data.referenceCode.size() <= 20
+        && data.referenceCode.matches('^LUM-[A-Z0-9]+$')
+        && data.serviceName is string && data.serviceName.size() >= 1 && data.serviceName.size() <= 100
+        && data.servicePrice is number && data.servicePrice >= 0 && data.servicePrice <= 10000
+        && data.servicePriceSuffix is string && data.servicePriceSuffix.size() <= 4
+        && data.serviceDuration is number && data.serviceDuration >= 10 && data.serviceDuration <= 480
+        && data.staffName is string && data.staffName.size() >= 1 && data.staffName.size() <= 80
+        && isValidDateStr(data.date)
+        && isValidTimeStr(data.time)
+        && data.status in ['pending', 'confirmed', 'completed', 'cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSlot(data) {
+      return data.keys().hasAll(['date', 'time', 'staffId', 'bookingRef', 'createdAt'])
+        && data.keys().hasOnly(['date', 'time', 'staffId', 'bookingRef', 'createdAt'])
+        && isValidDateStr(data.date)
+        && isValidTimeStr(data.time)
+        && isValidId(data.staffId)
+        && data.bookingRef is string && data.bookingRef.size() >= 6 && data.bookingRef.size() <= 20
+        && data.bookingRef.matches('^LUM-[A-Z0-9]+$')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll([
+          'studioName', 'tagline', 'address', 'phone', 'email', 'instagram', 'website',
+          'slotIntervalMinutes', 'minNoticeHours', 'promoCardEnabled', 'promoBadge',
+          'promoTitle', 'promoSubtitle', 'blockedDates', 'hours', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'studioName', 'tagline', 'address', 'phone', 'email', 'instagram', 'website',
+          'slotIntervalMinutes', 'minNoticeHours', 'promoCardEnabled', 'promoBadge',
+          'promoTitle', 'promoSubtitle', 'blockedDates', 'hours', 'updatedAt'
+        ])
+        && data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 100
+        && data.tagline is string && data.tagline.size() <= 100
+        && data.address is string && data.address.size() <= 200
+        && data.phone is string && data.phone.size() <= 40
+        && isValidEmail(data.email)
+        && data.instagram is string && data.instagram.size() <= 80
+        && data.website is string && data.website.size() <= 120
+        && data.slotIntervalMinutes is number && data.slotIntervalMinutes >= 15 && data.slotIntervalMinutes <= 120
+        && data.minNoticeHours is number && data.minNoticeHours >= 0 && data.minNoticeHours <= 72
+        && data.promoCardEnabled is bool
+        && data.promoBadge is string && data.promoBadge.size() <= 30
+        && data.promoTitle is string && data.promoTitle.size() <= 80
+        && data.promoSubtitle is string && data.promoSubtitle.size() <= 120
+        && data.blockedDates is list && data.blockedDates.size() <= 365
+        && (data.blockedDates.size() == 0 || data.blockedDates[0] is string)
+        && data.hours is map && data.hours.size() == 7
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSubscriber(data) {
+      return data.keys().hasAll(['email', 'createdAt'])
+        && data.keys().hasOnly(['email', 'createdAt'])
+        && isValidEmail(data.email)
+        && data.createdAt == request.time;
+    }
+
+    // --- Collection Rules ---
+
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isAdmin() && isValidId(serviceId) && isValidService(incoming());
+      allow update: if isAdmin() && isValidId(serviceId) && isValidService(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    match /team/{memberId} {
+      allow get: if isValidId(memberId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isAdmin() && isValidId(memberId) && isValidTeamMember(incoming());
+      allow update: if isAdmin() && isValidId(memberId) && isValidTeamMember(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(memberId);
+    }
+
+    match /gallery/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(itemId) && isValidGalleryItem(incoming());
+      allow update: if isAdmin() && isValidId(itemId) && isValidGalleryItem(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().approved == true || isAdmin());
+      allow list: if existing().approved == true || isAdmin();
+      allow create: if isAdmin() && isValidId(reviewId) && isValidReview(incoming());
+      allow update: if isAdmin() && isValidId(reviewId) && isValidReview(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(reviewId);
+    }
+
+    match /bookings/{bookingId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(bookingId)
+        && isValidBookingShape(incoming())
+        && (
+          isAdmin()
+          || (
+            incoming().status == 'pending'
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && existsAfter(/databases/$(database)/documents/booking_lookups/$(incoming().lookupKey))
+          )
+        );
+      allow update: if isAdmin()
+        && isValidId(bookingId)
+        && isValidBookingShape(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().referenceCode == existing().referenceCode;
+      allow delete: if isAdmin() && isValidId(bookingId);
+    }
+
+    match /booking_lookups/{lookupId} {
+      allow get: if isValidId(lookupId);
+      allow list: if isAdmin();
+      allow create: if isValidId(lookupId)
+        && isValidBookingLookup(incoming())
+        && (
+          isAdmin()
+          || (
+            incoming().status == 'pending'
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+          )
+        );
+      allow update: if isAdmin()
+        && isValidId(lookupId)
+        && isValidBookingLookup(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(lookupId);
+    }
+
+    match /slots/{slotId} {
+      allow get: if isValidId(slotId);
+      allow list: if existing().date is string;
+      allow create: if isValidId(slotId)
+        && isValidSlot(incoming())
+        && (isAdmin() || incoming().createdAt == request.time);
+      allow update, delete: if isAdmin() && isValidId(slotId);
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && (settingId == 'public' || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(settingId) && isValidSettings(incoming());
+      allow delete: if false;
+    }
+
+    match /subscribers/{subscriberId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(subscriberId) && isValidSubscriber(incoming());
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(subscriberId);
+    }
+
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && request.auth.uid == adminId;
+      allow list, write: if false;
+    }
+  }
+}
