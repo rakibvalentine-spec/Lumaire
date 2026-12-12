@@ -87,9 +87,9 @@ export function ReviewsPage() {
     <div className="space-y-6">
       <form
         onSubmit={handleAdd}
-        className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-5 sm:p-6 shadow-luxury space-y-4"
+        className="bg-white border border-[#E4E4E7] p-5 sm:p-6 space-y-4"
       >
-        <h2 className="font-display text-xl font-semibold text-[#141414]">
+        <h2 className="font-display text-lg font-bold uppercase text-[#111111]">
           Add Verified Client Review
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -99,7 +99,7 @@ export function ReviewsPage() {
             value={clientName}
             onChange={(e) => setClientName(e.target.value)}
             placeholder="Client Name"
-            className="px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+            className="px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
           />
           <input
             type="text"
@@ -107,7 +107,7 @@ export function ReviewsPage() {
             value={serviceName}
             onChange={(e) => setServiceName(e.target.value)}
             placeholder="Treatment (e.g. Hydrating Facial)"
-            className="px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+            className="px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
           />
           <input
             type="text"
@@ -115,12 +115,12 @@ export function ReviewsPage() {
             value={dateLabel}
             onChange={(e) => setDateLabel(e.target.value)}
             placeholder="Date label"
-            className="px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+            className="px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
           />
           <select
             value={rating}
             onChange={(e) => setRating(Number(e.target.value))}
-            className="px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+            className="px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
           >
             {[5, 4, 3, 2, 1].map((n) => (
               <option key={n} value={n}>
@@ -138,12 +138,12 @@ export function ReviewsPage() {
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Client testimonial quote..."
-            className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+            className="flex-1 px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
           />
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0"
+            className="px-5 py-2.5 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
             <span>Publish Review</span>
@@ -152,12 +152,12 @@ export function ReviewsPage() {
       </form>
 
       {loading ? (
-        <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#6B6B6B]">
-          <Loader2 className="w-5 h-5 animate-spin text-[#B8610F]" />
+        <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#666666]">
+          <Loader2 className="w-5 h-5 animate-spin text-[#111111]" />
           <span>Loading reviews...</span>
         </div>
       ) : reviews.length === 0 ? (
-        <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-10 text-center text-sm text-[#6B6B6B]">
+        <div className="bg-white border border-[#E4E4E7] p-10 text-center text-sm text-[#666666]">
           No reviews in Firestore yet.
         </div>
       ) : (
@@ -165,37 +165,37 @@ export function ReviewsPage() {
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-5 shadow-luxury flex flex-col justify-between gap-4"
+              className="bg-white border border-[#E4E4E7] p-5 flex flex-col justify-between gap-4"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-1">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className={`w-4 h-4 ${
-                          i < rev.rating ? 'text-[#B8610F] fill-[#B8610F]' : 'text-neutral-200'
+                        className={`w-3.5 h-3.5 ${
+                          i < rev.rating ? 'text-[#111111] fill-[#111111]' : 'text-[#D4D4D8]'
                         }`}
                       />
                     ))}
                   </div>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                    className={`px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] border ${
                       rev.approved
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-neutral-200 text-neutral-700'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : 'bg-[#F5F5F6] text-[#666666] border-[#E4E4E7]'
                     }`}
                   >
                     {rev.approved ? 'Approved' : 'Hidden'}
                   </span>
                 </div>
-                <p className="text-sm text-[#141414] leading-relaxed">“{rev.comment}”</p>
+                <p className="text-sm text-[#111111] leading-relaxed">“{rev.comment}”</p>
               </div>
 
-              <div className="pt-3 border-t border-[#E3B77A]/25 flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-[#E4E4E7] flex items-center justify-between gap-2">
                 <div className="text-xs">
-                  <span className="font-semibold text-[#4A2508]">{rev.clientName}</span>
-                  <span className="text-[#6B6B6B]">
+                  <span className="font-semibold text-[#111111]">{rev.clientName}</span>
+                  <span className="text-[#666666]">
                     {' '}
                     · {rev.serviceName} ({rev.dateLabel})
                   </span>
@@ -204,16 +204,16 @@ export function ReviewsPage() {
                   <button
                     type="button"
                     onClick={() => handleToggle(rev)}
-                    className="px-3 py-1.5 rounded-lg border border-[#E3B77A]/70 text-xs font-medium text-[#4A2508] hover:bg-[#FFF3EA] inline-flex items-center gap-1"
+                    className="px-3 py-1.5 border border-[#E4E4E7] text-xs font-medium text-[#111111] hover:border-[#111111] inline-flex items-center gap-1 cursor-pointer"
                   >
                     {rev.approved ? (
                       <>
-                        <EyeOff className="w-3.5 h-3.5" />
+                        <EyeOff className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>Hide</span>
                       </>
                     ) : (
                       <>
-                        <Check className="w-3.5 h-3.5" />
+                        <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>Approve</span>
                       </>
                     )}
@@ -221,10 +221,10 @@ export function ReviewsPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(rev.id)}
-                    className="p-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50"
+                    className="p-1.5 border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer"
                     aria-label="Delete review"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>

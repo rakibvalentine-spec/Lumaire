@@ -46,14 +46,12 @@ export function BookingsPage() {
   const [settings, setSettings] = useState<BusinessSettings>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
 
-  // Filters
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | BookingStatus>('all');
   const [serviceFilter, setServiceFilter] = useState<string>('all');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
 
-  // Drawer & Reschedule
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [editDate, setEditDate] = useState('');
   const [editTime, setEditTime] = useState('');
@@ -61,7 +59,6 @@ export function BookingsPage() {
   const [checkingEditSlots, setCheckingEditSlots] = useState(false);
   const [savingAction, setSavingAction] = useState(false);
 
-  // Manual Booking Modal
   const [manualOpen, setManualOpen] = useState(false);
   const [mServiceId, setMServiceId] = useState('');
   const [mStaffId, setMStaffId] = useState('');
@@ -144,7 +141,6 @@ export function BookingsPage() {
 
   const availableEditTimes = useMemo(() => {
     if (!selectedBooking || !editDate) return [];
-    // Filter out slots belonging to the current booking itself
     const filteredSlots = editSlots.filter(
       (s) => s.bookingRef !== selectedBooking.referenceCode
     );
@@ -153,7 +149,7 @@ export function BookingsPage() {
       serviceId: selectedBooking.serviceId,
       serviceDuration: selectedBooking.serviceDuration,
       selectedStaffId: selectedBooking.staffId === 'studio' ? 'any' : selectedBooking.staffId,
-      settings: { ...settings, minNoticeHours: 0 }, // admins can reschedule anytime
+      settings: { ...settings, minNoticeHours: 0 },
       team,
       bookedSlots: filteredSlots,
     });
@@ -291,16 +287,16 @@ export function BookingsPage() {
   return (
     <div className="space-y-6">
       {/* Toolbar */}
-      <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-4 sm:p-5 shadow-luxury space-y-4">
+      <div className="bg-white border border-[#E4E4E7] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-[#6B6B6B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#666666] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search reference, guest, email, phone..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E3B77A]/70 bg-[#F7F6F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#B8610F] focus:bg-white"
+              className="w-full pl-10 pr-4 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
             />
           </div>
 
@@ -308,31 +304,33 @@ export function BookingsPage() {
             <button
               type="button"
               onClick={exportCsv}
-              className="px-4 py-2.5 rounded-full border border-[#E3B77A] text-xs sm:text-sm font-medium text-[#4A2508] hover:bg-[#FFF3EA] inline-flex items-center gap-2"
+              className="px-4 py-2.5 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] inline-flex items-center gap-2 cursor-pointer"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>Export CSV</span>
             </button>
 
             <button
               type="button"
               onClick={() => setManualOpen(true)}
-              className="px-4 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2"
+              className="px-4 py-2.5 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 cursor-pointer"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
               <span>Add Booking</span>
             </button>
           </div>
         </div>
 
         {/* Filter Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-[#E3B77A]/25">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#E4E4E7]">
           <div>
-            <label className="block text-[11px] font-semibold text-[#6B6B6B] mb-1">Status</label>
+            <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
+              Status
+            </label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'all' | BookingStatus)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E3B77A]/70 bg-[#F7F6F4] text-sm"
+              className="w-full px-3 py-2 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111]"
             >
               <option value="all">All Statuses</option>
               <option value="pending">Pending</option>
@@ -343,11 +341,13 @@ export function BookingsPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#6B6B6B] mb-1">Service</label>
+            <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
+              Service
+            </label>
             <select
               value={serviceFilter}
               onChange={(e) => setServiceFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E3B77A]/70 bg-[#F7F6F4] text-sm"
+              className="w-full px-3 py-2 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111]"
             >
               <option value="all">All Services</option>
               {services.map((s) => (
@@ -359,43 +359,47 @@ export function BookingsPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#6B6B6B] mb-1">From Date</label>
+            <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
+              From Date
+            </label>
             <input
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E3B77A]/70 bg-[#F7F6F4] text-sm"
+              className="w-full px-3 py-2 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#6B6B6B] mb-1">To Date</label>
+            <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
+              To Date
+            </label>
             <input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E3B77A]/70 bg-[#F7F6F4] text-sm"
+              className="w-full px-3 py-2 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111]"
             />
           </div>
         </div>
       </div>
 
       {/* Bookings Table */}
-      <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 shadow-luxury overflow-hidden">
+      <div className="bg-white border border-[#E4E4E7] overflow-hidden">
         {loading ? (
-          <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#6B6B6B]">
-            <Loader2 className="w-5 h-5 animate-spin text-[#B8610F]" />
+          <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#666666]">
+            <Loader2 className="w-5 h-5 animate-spin text-[#111111]" />
             <span>Loading bookings...</span>
           </div>
         ) : filteredBookings.length === 0 ? (
-          <div className="p-10 text-center text-sm text-[#6B6B6B]">
+          <div className="p-10 text-center text-sm text-[#666666]">
             No bookings match the selected filters.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#F7F6F4] border-b border-[#E3B77A]/40 text-xs text-[#6B6B6B]">
+                <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-[10px] uppercase tracking-[0.16em] text-[#666666]">
                   <th className="py-3 px-4 font-semibold">Ref</th>
                   <th className="py-3 px-4 font-semibold">Guest</th>
                   <th className="py-3 px-4 font-semibold">Treatment</th>
@@ -405,42 +409,42 @@ export function BookingsPage() {
                   <th className="py-3 px-4 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3B77A]/25">
+              <tbody className="divide-y divide-[#E4E4E7]">
                 {filteredBookings.map((bk) => (
                   <tr
                     key={bk.id}
                     onClick={() => setSelectedBooking(bk)}
-                    className="hover:bg-[#FFF3EA]/50 cursor-pointer transition-colors"
+                    className="hover:bg-[#F5F5F6]/70 cursor-pointer transition-colors"
                   >
-                    <td className="py-3 px-4 font-mono-num text-xs font-semibold text-[#4A2508]">
+                    <td className="py-3 px-4 font-mono-num text-xs font-semibold text-[#111111]">
                       {bk.referenceCode}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-medium text-[#141414]">{bk.customerName}</div>
-                      <div className="text-xs text-[#6B6B6B]">{bk.customerEmail}</div>
+                      <div className="font-medium text-[#111111]">{bk.customerName}</div>
+                      <div className="text-xs text-[#666666]">{bk.customerEmail}</div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="text-[#141414]">{bk.serviceName}</div>
-                      <div className="text-xs text-[#B8610F] tabular-nums">
+                      <div className="text-[#111111]">{bk.serviceName}</div>
+                      <div className="text-xs text-[#666666] tabular-nums">
                         ${bk.servicePrice}
                         {bk.servicePriceSuffix} · {bk.serviceDuration}m
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-[#6B6B6B]">{bk.staffName}</td>
+                    <td className="py-3 px-4 text-[#666666]">{bk.staffName}</td>
                     <td className="py-3 px-4 tabular-nums">
                       <div>{formatDateDisplay(bk.date)}</div>
-                      <div className="text-xs text-[#6B6B6B]">{formatTimeDisplay(bk.time)}</div>
+                      <div className="text-xs text-[#666666]">{formatTimeDisplay(bk.time)}</div>
                     </td>
                     <td className="py-3 px-4">
                       <span
-                        className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${
+                        className={`inline-block px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] border ${
                           bk.status === 'confirmed'
-                            ? 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                             : bk.status === 'completed'
-                            ? 'bg-amber-100 text-[#4A2508]'
+                            ? 'bg-[#F5F5F6] text-[#111111] border-[#E4E4E7]'
                             : bk.status === 'cancelled'
-                            ? 'bg-red-100 text-red-700'
-                            : 'bg-[#FFF3EA] text-[#B8610F] border border-[#E3B77A]'
+                            ? 'bg-red-50 text-red-700 border-red-200'
+                            : 'bg-[#2B1E16] text-white border-[#2B1E16]'
                         }`}
                       >
                         {bk.status}
@@ -453,7 +457,7 @@ export function BookingsPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedBooking(bk)}
-                        className="px-3 py-1 rounded-full border border-[#E3B77A] text-xs font-medium text-[#4A2508] hover:bg-[#FFF3EA]"
+                        className="px-3 py-1 border border-[#E4E4E7] text-[11px] font-medium uppercase tracking-[0.12em] text-[#111111] hover:border-[#111111] cursor-pointer"
                       >
                         Manage
                       </button>
@@ -470,28 +474,28 @@ export function BookingsPage() {
       {selectedBooking && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div
-            className="fixed inset-0 bg-[#141414]/50"
+            className="fixed inset-0 bg-black/50"
             onClick={() => setSelectedBooking(null)}
             aria-hidden="true"
           />
-          <div className="relative z-10 max-w-lg w-full bg-white h-full overflow-y-auto shadow-2xl border-l border-[#E3B77A] p-6 sm:p-8 flex flex-col justify-between">
+          <div className="relative z-10 max-w-lg w-full bg-white h-full overflow-y-auto shadow-2xl border-l border-[#E4E4E7] p-6 sm:p-8 flex flex-col justify-between">
             <div className="space-y-6">
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E3B77A]/35">
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
                 <div>
-                  <div className="font-mono-num text-sm font-semibold text-[#B8610F]">
+                  <div className="font-mono-num text-xs font-semibold text-[#666666]">
                     {selectedBooking.referenceCode}
                   </div>
-                  <h2 className="font-display text-2xl font-semibold text-[#141414]">
+                  <h2 className="font-display text-2xl font-bold uppercase text-[#111111] mt-0.5">
                     {selectedBooking.customerName}
                   </h2>
-                  <p className="text-xs text-[#6B6B6B]">
+                  <p className="text-xs text-[#666666] mt-0.5">
                     {selectedBooking.customerEmail} · {selectedBooking.customerPhone}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedBooking(null)}
-                  className="p-2 rounded-full border border-[#E3B77A]/70 hover:bg-[#FFF3EA]"
+                  className="p-2 border border-[#E4E4E7] hover:border-[#111111] cursor-pointer"
                   aria-label="Close booking drawer"
                 >
                   <X className="w-4 h-4" />
@@ -499,39 +503,43 @@ export function BookingsPage() {
               </div>
 
               {/* Treatment Info */}
-              <div className="bg-[#F7F6F4] rounded-2xl p-4 space-y-2 text-sm">
+              <div className="bg-[#F5F5F6] border border-[#E4E4E7] p-4 space-y-2.5 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-[#6B6B6B]">Treatment</span>
-                  <span className="font-semibold text-[#141414]">{selectedBooking.serviceName}</span>
+                  <span className="text-[#666666]">Treatment</span>
+                  <span className="font-semibold text-[#111111]">{selectedBooking.serviceName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6B6B6B]">Specialist</span>
-                  <span className="font-medium text-[#141414]">{selectedBooking.staffName}</span>
+                  <span className="text-[#666666]">Specialist</span>
+                  <span className="font-medium text-[#111111]">{selectedBooking.staffName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6B6B6B]">Price &amp; Duration</span>
-                  <span className="font-medium text-[#B8610F] tabular-nums">
+                  <span className="text-[#666666]">Price &amp; Duration</span>
+                  <span className="font-medium text-[#111111] tabular-nums">
                     ${selectedBooking.servicePrice}
                     {selectedBooking.servicePriceSuffix} ({selectedBooking.serviceDuration}m)
                   </span>
                 </div>
                 {selectedBooking.notes && (
-                  <div className="pt-2 border-t border-[#E3B77A]/25">
-                    <div className="text-xs text-[#6B6B6B] mb-0.5">Guest Notes</div>
-                    <p className="text-xs text-[#141414]">{selectedBooking.notes}</p>
+                  <div className="pt-2.5 border-t border-[#E4E4E7]">
+                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#666666] mb-0.5">
+                      Guest Notes
+                    </div>
+                    <p className="text-xs text-[#111111]">{selectedBooking.notes}</p>
                   </div>
                 )}
               </div>
 
               {/* Status Actions */}
               <div>
-                <div className="text-xs font-semibold text-[#4A2508] mb-2">Update Status</div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2.5">
+                  Update Status
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     disabled={savingAction || selectedBooking.status === 'confirmed'}
                     onClick={() => handleStatusChange(selectedBooking, 'confirmed')}
-                    className="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5"
+                    className="px-3 py-2.5 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 text-white text-xs font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Check className="w-4 h-4" />
                     <span>Confirm</span>
@@ -540,57 +548,61 @@ export function BookingsPage() {
                     type="button"
                     disabled={savingAction || selectedBooking.status === 'completed'}
                     onClick={() => handleStatusChange(selectedBooking, 'completed')}
-                    className="px-3 py-2.5 rounded-xl bg-[#B8610F] hover:bg-[#8F4A08] disabled:opacity-40 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5"
+                    className="px-3 py-2.5 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-40 text-white text-xs font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Mark Completed</span>
+                    <span>Completed</span>
                   </button>
                   <button
                     type="button"
                     disabled={savingAction || selectedBooking.status === 'cancelled'}
                     onClick={() => handleStatusChange(selectedBooking, 'cancelled')}
-                    className="px-3 py-2.5 rounded-xl border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-40 text-xs font-medium inline-flex items-center justify-center gap-1.5"
+                    className="px-3 py-2.5 border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-40 text-xs font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <XCircle className="w-4 h-4" />
-                    <span>Cancel &amp; Free Slot</span>
+                    <span>Cancel Slot</span>
                   </button>
                   <button
                     type="button"
                     disabled={savingAction}
                     onClick={() => handleDelete(selectedBooking)}
-                    className="px-3 py-2.5 rounded-xl border border-neutral-300 text-neutral-700 hover:bg-neutral-100 disabled:opacity-40 text-xs font-medium inline-flex items-center justify-center gap-1.5"
+                    className="px-3 py-2.5 border border-[#E4E4E7] text-[#111111] hover:bg-[#F5F5F6] disabled:opacity-40 text-xs font-medium uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
-                    <span>Delete Record</span>
+                    <span>Delete</span>
                   </button>
                 </div>
               </div>
 
               {/* Reschedule Date & Time */}
               {selectedBooking.status !== 'cancelled' && (
-                <div className="pt-4 border-t border-[#E3B77A]/35 space-y-3">
-                  <div className="text-xs font-semibold text-[#4A2508]">
+                <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111]">
                     Reschedule Date &amp; Time
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] text-[#6B6B6B] mb-1">New Date</label>
+                      <label className="block text-[10px] uppercase tracking-[0.14em] text-[#666666] mb-1">
+                        New Date
+                      </label>
                       <input
                         type="date"
                         value={editDate}
                         onChange={(e) => setEditDate(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                        className="w-full px-3 py-2 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#6B6B6B] mb-1">New Time</label>
+                      <label className="block text-[10px] uppercase tracking-[0.14em] text-[#666666] mb-1">
+                        New Time
+                      </label>
                       {checkingEditSlots ? (
-                        <div className="py-2 text-xs text-[#6B6B6B]">Checking slots...</div>
+                        <div className="py-2 text-xs text-[#666666]">Checking slots...</div>
                       ) : (
                         <select
                           value={editTime}
                           onChange={(e) => setEditTime(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                          className="w-full px-3 py-2 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111]"
                         >
                           {availableEditTimes
                             .filter((t) => t.available || t.time === selectedBooking.time)
@@ -610,7 +622,7 @@ export function BookingsPage() {
                       (editDate === selectedBooking.date && editTime === selectedBooking.time)
                     }
                     onClick={handleReschedule}
-                    className="w-full py-2.5 rounded-full bg-[#4A2508] hover:bg-[#141414] disabled:opacity-40 text-white text-xs font-medium transition-colors"
+                    className="w-full py-2.5 bg-[#2B1E16] hover:bg-[#111111] disabled:opacity-40 text-white text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer"
                   >
                     Save New Date &amp; Time
                   </button>
@@ -623,30 +635,32 @@ export function BookingsPage() {
 
       {/* Manual Walk-In / Phone Booking Modal */}
       {manualOpen && (
-        <div className="fixed inset-0 z-50 bg-[#141414]/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] border border-[#E3B77A] max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-2xl font-semibold text-[#141414]">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white border border-[#E4E4E7] max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="font-display text-2xl font-bold uppercase text-[#111111]">
                 Add Phone / Walk-In Booking
               </h2>
               <button
                 type="button"
                 onClick={() => setManualOpen(false)}
-                className="p-1.5 rounded-full hover:bg-[#FFF3EA]"
+                className="p-1.5 border border-[#E4E4E7] hover:border-[#111111] cursor-pointer"
                 aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleManualSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">Service *</label>
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                    Service *
+                  </label>
                   <select
                     value={mServiceId}
                     onChange={(e) => setMServiceId(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   >
                     {services.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -658,13 +672,13 @@ export function BookingsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Specialist
                   </label>
                   <select
                     value={mStaffId}
                     onChange={(e) => setMStaffId(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   >
                     <option value="">Studio Specialist</option>
                     {team.map((m) => (
@@ -678,31 +692,37 @@ export function BookingsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">Date *</label>
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                    Date *
+                  </label>
                   <input
                     type="date"
                     required
                     value={mDate}
                     onChange={(e) => setMDate(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">Time *</label>
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                    Time *
+                  </label>
                   <input
                     type="time"
                     required
                     value={mTime}
                     onChange={(e) => setMTime(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">Status</label>
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                    Status
+                  </label>
                   <select
                     value={mStatus}
                     onChange={(e) => setMStatus(e.target.value as BookingStatus)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   >
                     <option value="confirmed">Confirmed</option>
                     <option value="pending">Pending</option>
@@ -711,7 +731,7 @@ export function BookingsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Guest Full Name *
                 </label>
                 <input
@@ -719,40 +739,46 @@ export function BookingsPage() {
                   required
                   value={mName}
                   onChange={(e) => setMName(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                  className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">Phone *</label>
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                    Phone *
+                  </label>
                   <input
                     type="tel"
                     required
                     value={mPhone}
                     onChange={(e) => setMPhone(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">Email *</label>
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                    Email *
+                  </label>
                   <input
                     type="email"
                     required
                     value={mEmail}
                     onChange={(e) => setMEmail(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A2508] mb-1">Notes</label>
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  Notes
+                </label>
                 <textarea
                   rows={2}
                   value={mNotes}
                   onChange={(e) => setMNotes(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                  className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                 />
               </div>
 
@@ -760,14 +786,14 @@ export function BookingsPage() {
                 <button
                   type="button"
                   onClick={() => setManualOpen(false)}
-                  className="px-4 py-2.5 rounded-full border border-[#E3B77A] text-sm font-medium text-[#4A2508]"
+                  className="px-4 py-2.5 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingAction}
-                  className="px-6 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white text-sm font-medium inline-flex items-center gap-2"
+                  className="px-6 py-2.5 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 cursor-pointer"
                 >
                   {savingAction && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>Save Booking</span>

@@ -126,13 +126,13 @@ export function ServicesPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-[#6B6B6B]">
+        <p className="text-sm text-[#666666]">
           Manage treatments, pricing, duration, and visibility on the public website.
         </p>
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white text-sm font-medium inline-flex items-center gap-2 shrink-0"
+          className="px-5 py-2.5 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add Service</span>
@@ -140,20 +140,20 @@ export function ServicesPage() {
       </div>
 
       {loading ? (
-        <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#6B6B6B]">
-          <Loader2 className="w-5 h-5 animate-spin text-[#B8610F]" />
+        <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#666666]">
+          <Loader2 className="w-5 h-5 animate-spin text-[#111111]" />
           <span>Loading services...</span>
         </div>
       ) : services.length === 0 ? (
-        <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-10 text-center text-sm text-[#6B6B6B]">
+        <div className="bg-white border border-[#E4E4E7] p-10 text-center text-sm text-[#666666]">
           No services in Firestore yet. Seed business data from the Dashboard or add your first
           service above.
         </div>
       ) : (
-        <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 shadow-luxury overflow-x-auto">
+        <div className="bg-white border border-[#E4E4E7] overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#F7F6F4] border-b border-[#E3B77A]/40 text-xs text-[#6B6B6B]">
+              <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-[10px] uppercase tracking-[0.16em] text-[#666666]">
                 <th className="py-3 px-4 font-semibold">Order</th>
                 <th className="py-3 px-4 font-semibold">Service</th>
                 <th className="py-3 px-4 font-semibold">Category</th>
@@ -163,16 +163,16 @@ export function ServicesPage() {
                 <th className="py-3 px-4 font-semibold text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E3B77A]/25">
+            <tbody className="divide-y divide-[#E4E4E7]">
               {services.map((svc, idx) => (
-                <tr key={svc.id} className="hover:bg-[#FFF3EA]/40">
+                <tr key={svc.id} className="hover:bg-[#F5F5F6]/70">
                   <td className="py-3 px-4">
                     <div className="inline-flex items-center gap-1">
                       <button
                         type="button"
                         disabled={idx === 0}
                         onClick={() => moveOrder(idx, -1)}
-                        className="p-1 rounded border border-[#E3B77A]/60 disabled:opacity-30 hover:bg-white"
+                        className="p-1 border border-[#E4E4E7] disabled:opacity-30 hover:border-[#111111] bg-white cursor-pointer"
                         aria-label="Move up"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
@@ -181,7 +181,7 @@ export function ServicesPage() {
                         type="button"
                         disabled={idx === services.length - 1}
                         onClick={() => moveOrder(idx, 1)}
-                        className="p-1 rounded border border-[#E3B77A]/60 disabled:opacity-30 hover:bg-white"
+                        className="p-1 border border-[#E4E4E7] disabled:opacity-30 hover:border-[#111111] bg-white cursor-pointer"
                         aria-label="Move down"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
@@ -190,19 +190,19 @@ export function ServicesPage() {
                   </td>
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#E3B77A]/50">
+                      <div className="w-11 h-11 overflow-hidden shrink-0 border border-[#E4E4E7]">
                         <SafeImage src={svc.imageUrl} alt={svc.name} className="w-full h-full object-cover" />
                       </div>
                       <div>
-                        <div className="font-semibold text-[#141414]">{svc.name}</div>
-                        <div className="text-xs text-[#6B6B6B] line-clamp-1 max-w-xs">
+                        <div className="font-semibold text-[#111111]">{svc.name}</div>
+                        <div className="text-xs text-[#666666] line-clamp-1 max-w-xs">
                           {svc.description}
                         </div>
                       </div>
                     </div>
                   </td>
-                  <td className="py-3 px-4 text-[#6B6B6B]">{svc.category}</td>
-                  <td className="py-3 px-4 font-semibold text-[#B8610F] tabular-nums">
+                  <td className="py-3 px-4 text-[#666666]">{svc.category}</td>
+                  <td className="py-3 px-4 font-semibold text-[#111111] tabular-nums">
                     ${svc.price}
                     {svc.priceSuffix}
                   </td>
@@ -211,10 +211,10 @@ export function ServicesPage() {
                     <button
                       type="button"
                       onClick={() => handleToggleActive(svc)}
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      className={`px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] border cursor-pointer ${
                         svc.active
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-neutral-200 text-neutral-600'
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : 'bg-[#F5F5F6] text-[#666666] border-[#E4E4E7]'
                       }`}
                     >
                       {svc.active ? 'Active' : 'Hidden'}
@@ -225,18 +225,18 @@ export function ServicesPage() {
                       <button
                         type="button"
                         onClick={() => openEdit(svc)}
-                        className="p-2 rounded-lg border border-[#E3B77A]/60 text-[#4A2508] hover:bg-[#FFF3EA]"
+                        className="p-2 border border-[#E4E4E7] text-[#111111] hover:border-[#111111] cursor-pointer"
                         aria-label={`Edit ${svc.name}`}
                       >
-                        <Edit3 className="w-4 h-4" />
+                        <Edit3 className="w-4 h-4" strokeWidth={1.5} />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(svc)}
-                        className="p-2 rounded-lg border border-red-200 text-red-600 hover:bg-red-50"
+                        className="p-2 border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer"
                         aria-label={`Delete ${svc.name}`}
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                       </button>
                     </div>
                   </td>
@@ -249,25 +249,25 @@ export function ServicesPage() {
 
       {/* Add / Edit Service Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#141414]/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] border border-[#E3B77A] max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-2xl font-semibold text-[#141414]">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white border border-[#E4E4E7] max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="font-display text-2xl font-bold uppercase text-[#111111]">
                 {editingId ? 'Edit Service' : 'Add New Service'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-full hover:bg-[#FFF3EA]"
+                className="p-1.5 border border-[#E4E4E7] hover:border-[#111111] cursor-pointer"
                 aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Service Name *
                 </label>
                 <input
@@ -275,13 +275,13 @@ export function ServicesPage() {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                  className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Category *
                   </label>
                   <select
@@ -289,7 +289,7 @@ export function ServicesPage() {
                     onChange={(e) =>
                       setForm({ ...form, category: e.target.value as ServiceCategory })
                     }
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   >
                     {SERVICE_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -300,7 +300,7 @@ export function ServicesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Duration (minutes) *
                   </label>
                   <input
@@ -313,14 +313,14 @@ export function ServicesPage() {
                     onChange={(e) =>
                       setForm({ ...form, durationMinutes: Number(e.target.value) })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Price ($) *
                   </label>
                   <input
@@ -330,12 +330,12 @@ export function ServicesPage() {
                     required
                     value={form.price}
                     onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Price Suffix (e.g. &ldquo;+&rdquo;)
                   </label>
                   <input
@@ -344,13 +344,13 @@ export function ServicesPage() {
                     value={form.priceSuffix}
                     onChange={(e) => setForm({ ...form, priceSuffix: e.target.value })}
                     placeholder="+"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Image URL *
                 </label>
                 <input
@@ -359,12 +359,12 @@ export function ServicesPage() {
                   value={form.imageUrl}
                   onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
                   placeholder="https://... or /src/assets/images/..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                  className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Description *
                 </label>
                 <textarea
@@ -373,16 +373,16 @@ export function ServicesPage() {
                   maxLength={400}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                  className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                 />
               </div>
 
-              <label className="inline-flex items-center gap-2 text-sm text-[#141414]">
+              <label className="inline-flex items-center gap-2 text-sm text-[#111111]">
                 <input
                   type="checkbox"
                   checked={form.active}
                   onChange={(e) => setForm({ ...form, active: e.target.checked })}
-                  className="rounded border-[#E3B77A] text-[#B8610F]"
+                  className="accent-[#111111]"
                 />
                 <span>Active on public booking menu</span>
               </label>
@@ -391,14 +391,14 @@ export function ServicesPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-full border border-[#E3B77A] text-sm font-medium text-[#4A2508]"
+                  className="px-4 py-2.5 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white text-sm font-medium inline-flex items-center gap-2"
+                  className="px-6 py-2.5 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 cursor-pointer"
                 >
                   {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>Save Service</span>

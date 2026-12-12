@@ -96,10 +96,10 @@ export function DashboardPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="h-28 rounded-2xl bg-white border border-[#E3B77A]/40 animate-pulse" />
+            <div key={n} className="h-28 bg-white border border-[#E4E4E7] animate-pulse" />
           ))}
         </div>
-        <div className="h-64 rounded-2xl bg-white border border-[#E3B77A]/40 animate-pulse" />
+        <div className="h-64 bg-white border border-[#E4E4E7] animate-pulse" />
       </div>
     );
   }
@@ -108,16 +108,16 @@ export function DashboardPage() {
     <div className="space-y-6">
       {/* One-time Seed Callout if Firestore services collection is empty */}
       {servicesCount === 0 && (
-        <div className="bg-white rounded-[20px] border border-[#B8610F] p-5 sm:p-6 shadow-luxury flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFF3EA] text-[#B8610F] flex items-center justify-center shrink-0">
-              <Database className="w-5 h-5" />
+        <div className="bg-white border border-[#111111] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 bg-[#F5F5F6] border border-[#E4E4E7] text-[#111111] flex items-center justify-center shrink-0">
+              <Database className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <div>
-              <h2 className="font-display text-xl font-semibold text-[#141414]">
+              <h2 className="font-display text-xl font-bold uppercase text-[#111111]">
                 Initialize Studio Catalog in Firestore
               </h2>
-              <p className="text-sm text-[#6B6B6B] mt-0.5">
+              <p className="text-sm text-[#666666] mt-0.5">
                 Populate your Firestore database with the 13 services, 3 team specialists, 4
                 reviews, 8 gallery images, and Los Angeles business settings.
               </p>
@@ -127,9 +127,9 @@ export function DashboardPage() {
             type="button"
             disabled={seeding}
             onClick={handleSeed}
-            className="px-5 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] disabled:opacity-60 text-white text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-50 text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            {seeding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+            {seeding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" strokeWidth={1.5} />}
             <span>Seed Business Data</span>
           </button>
         </div>
@@ -137,80 +137,80 @@ export function DashboardPage() {
 
       {/* KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-5 shadow-luxury">
-          <div className="flex items-center justify-between text-xs font-medium text-[#6B6B6B] mb-2">
+        <div className="bg-white border border-[#E4E4E7] p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">
             <span>Today&apos;s Bookings</span>
-            <CalendarCheck className="w-4 h-4 text-[#B8610F]" />
+            <CalendarCheck className="w-4 h-4 text-[#111111]" strokeWidth={1.5} />
           </div>
-          <div className="font-display text-4xl font-bold text-[#141414] tabular-nums">
+          <div className="font-display text-4xl font-bold text-[#111111] tabular-nums">
             {stats.todayCount}
           </div>
-          <div className="text-xs text-[#6B6B6B] mt-1">{formatDateDisplay(todayISO)}</div>
+          <div className="text-xs text-[#666666] mt-1.5">{formatDateDisplay(todayISO)}</div>
         </div>
 
-        <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-5 shadow-luxury">
-          <div className="flex items-center justify-between text-xs font-medium text-[#6B6B6B] mb-2">
+        <div className="bg-white border border-[#E4E4E7] p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">
             <span>Pending Confirmation</span>
-            <Clock className="w-4 h-4 text-[#B8610F]" />
+            <Clock className="w-4 h-4 text-[#2B1E16]" strokeWidth={1.5} />
           </div>
-          <div className="font-display text-4xl font-bold text-[#B8610F] tabular-nums">
+          <div className="font-display text-4xl font-bold text-[#2B1E16] tabular-nums">
             {stats.pendingCount}
           </div>
-          <div className="text-xs text-[#6B6B6B] mt-1">Awaiting studio review</div>
+          <div className="text-xs text-[#666666] mt-1.5">Awaiting studio review</div>
         </div>
 
-        <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-5 shadow-luxury">
-          <div className="flex items-center justify-between text-xs font-medium text-[#6B6B6B] mb-2">
+        <div className="bg-white border border-[#E4E4E7] p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">
             <span>This Week&apos;s Bookings</span>
-            <CalendarCheck className="w-4 h-4 text-[#4A2508]" />
+            <CalendarCheck className="w-4 h-4 text-[#111111]" strokeWidth={1.5} />
           </div>
-          <div className="font-display text-4xl font-bold text-[#141414] tabular-nums">
+          <div className="font-display text-4xl font-bold text-[#111111] tabular-nums">
             {stats.weekCount}
           </div>
-          <div className="text-xs text-[#6B6B6B] mt-1">Active scheduled visits</div>
+          <div className="text-xs text-[#666666] mt-1.5">Active scheduled visits</div>
         </div>
 
-        <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-5 shadow-luxury">
-          <div className="flex items-center justify-between text-xs font-medium text-[#6B6B6B] mb-2">
+        <div className="bg-white border border-[#E4E4E7] p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">
             <span>Completed Revenue</span>
-            <DollarSign className="w-4 h-4 text-emerald-700" />
+            <DollarSign className="w-4 h-4 text-[#111111]" strokeWidth={1.5} />
           </div>
-          <div className="font-display text-4xl font-bold text-[#4A2508] tabular-nums">
+          <div className="font-display text-4xl font-bold text-[#111111] tabular-nums">
             ${stats.completedRevenue.toLocaleString()}
           </div>
-          <div className="text-xs text-[#6B6B6B] mt-1">From completed treatments</div>
+          <div className="text-xs text-[#666666] mt-1.5">From completed treatments</div>
         </div>
       </div>
 
       {/* Upcoming Appointments Table */}
-      <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 shadow-luxury overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E3B77A]/35 flex items-center justify-between gap-4">
+      <div className="bg-white border border-[#E4E4E7] overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E4E4E7] flex items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-xl font-semibold text-[#141414]">
+            <h2 className="font-display text-lg font-bold uppercase text-[#111111]">
               Upcoming Appointments
             </h2>
-            <p className="text-xs text-[#6B6B6B]">
+            <p className="text-xs text-[#666666] mt-0.5">
               Next pending and confirmed appointments on the studio schedule.
             </p>
           </div>
           <Link
             to="/admin/bookings"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#B8610F] hover:underline whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:underline underline-offset-4 whitespace-nowrap"
           >
-            <span>Manage All Bookings</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Manage All</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         {stats.upcoming.length === 0 ? (
-          <div className="p-10 text-center text-sm text-[#6B6B6B]">
+          <div className="p-10 text-center text-sm text-[#666666]">
             No upcoming appointments scheduled yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#F7F6F4] border-b border-[#E3B77A]/35 text-xs text-[#6B6B6B]">
+                <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-[10px] uppercase tracking-[0.16em] text-[#666666]">
                   <th className="py-3 px-4 font-semibold">Reference</th>
                   <th className="py-3 px-4 font-semibold">Guest</th>
                   <th className="py-3 px-4 font-semibold">Service</th>
@@ -219,27 +219,27 @@ export function DashboardPage() {
                   <th className="py-3 px-4 font-semibold">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3B77A]/25">
+              <tbody className="divide-y divide-[#E4E4E7]">
                 {stats.upcoming.map((bk) => (
-                  <tr key={bk.id} className="hover:bg-[#FFF3EA]/40">
-                    <td className="py-3 px-4 font-mono-num text-xs font-semibold text-[#4A2508]">
+                  <tr key={bk.id} className="hover:bg-[#F5F5F6]/70">
+                    <td className="py-3 px-4 font-mono-num text-xs font-semibold text-[#111111]">
                       {bk.referenceCode}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-medium text-[#141414]">{bk.customerName}</div>
-                      <div className="text-xs text-[#6B6B6B]">{bk.customerPhone}</div>
+                      <div className="font-medium text-[#111111]">{bk.customerName}</div>
+                      <div className="text-xs text-[#666666]">{bk.customerPhone}</div>
                     </td>
-                    <td className="py-3 px-4 text-[#141414]">{bk.serviceName}</td>
-                    <td className="py-3 px-4 text-[#6B6B6B]">{bk.staffName}</td>
-                    <td className="py-3 px-4 tabular-nums text-[#141414]">
+                    <td className="py-3 px-4 text-[#111111]">{bk.serviceName}</td>
+                    <td className="py-3 px-4 text-[#666666]">{bk.staffName}</td>
+                    <td className="py-3 px-4 tabular-nums text-[#111111]">
                       {formatDateDisplay(bk.date)} · {formatTimeDisplay(bk.time)}
                     </td>
                     <td className="py-3 px-4">
                       <span
-                        className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${
+                        className={`inline-block px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] border ${
                           bk.status === 'confirmed'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-[#FFF3EA] text-[#B8610F] border border-[#E3B77A]'
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                            : 'bg-[#2B1E16] text-white border-[#2B1E16]'
                         }`}
                       >
                         {bk.status}
@@ -260,7 +260,7 @@ export function DashboardPage() {
             type="button"
             disabled={seeding}
             onClick={handleSeed}
-            className="text-xs text-[#6B6B6B] hover:text-[#B8610F] underline"
+            className="text-xs text-[#666666] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
           >
             {seeding ? 'Seeding...' : 'Re-seed default sample business data'}
           </button>

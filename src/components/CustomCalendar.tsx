@@ -76,20 +76,20 @@ export function CustomCalendar({
   };
 
   return (
-    <div className="w-full bg-[#F7F6F4] rounded-[20px] border border-[#E3B77A]/70 p-4 sm:p-5">
+    <div className="w-full bg-[#F5F5F6] border border-[#E4E4E7] p-4 sm:p-6">
       {/* Month Header */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-5">
         <button
           type="button"
           onClick={goPrevMonth}
           disabled={isCurrentMonth}
           aria-label="Previous month"
-          className="w-10 h-10 rounded-full border border-[#E3B77A] bg-white text-[#4A2508] hover:bg-[#FFF3EA] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8610F]"
+          className="w-10 h-10 border border-[#E4E4E7] bg-white text-[#111111] hover:border-[#111111] disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#111111]"
         >
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
         </button>
 
-        <h4 className="font-display text-lg sm:text-xl font-semibold text-[#141414]">
+        <h4 className="font-display text-base sm:text-lg font-bold uppercase tracking-[0.04em] text-[#111111]">
           {monthLabel}
         </h4>
 
@@ -97,9 +97,9 @@ export function CustomCalendar({
           type="button"
           onClick={goNextMonth}
           aria-label="Next month"
-          className="w-10 h-10 rounded-full border border-[#E3B77A] bg-white text-[#4A2508] hover:bg-[#FFF3EA] inline-flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8610F]"
+          className="w-10 h-10 border border-[#E4E4E7] bg-white text-[#111111] hover:border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#111111]"
         >
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
         </button>
       </div>
 
@@ -108,7 +108,7 @@ export function CustomCalendar({
         {WEEKDAYS.map((day) => (
           <div
             key={day}
-            className="text-[11px] font-semibold uppercase tracking-wider text-[#6B6B6B] py-1"
+            className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] py-1"
           >
             {day}
           </div>
@@ -134,12 +134,12 @@ export function CustomCalendar({
               onClick={() => onSelectDate(cell.dateISO)}
               aria-label={`Select ${cell.dateISO}`}
               aria-pressed={isSelected}
-              className={`relative min-h-[44px] rounded-xl text-sm font-medium tabular-nums flex flex-col items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8610F] ${
+              className={`relative min-h-[44px] text-sm font-medium tabular-nums flex flex-col items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#111111] ${
                 isSelected
-                  ? 'bg-[#B8610F] text-white shadow-sm'
+                  ? 'bg-[#111111] text-white'
                   : disabled
-                  ? 'bg-neutral-200/60 text-neutral-400 cursor-not-allowed'
-                  : 'bg-white text-[#141414] border border-[#E3B77A]/35 hover:border-[#B8610F] hover:bg-[#FFF3EA]'
+                  ? 'bg-[#EAEAEF] text-[#A1A1AA] cursor-not-allowed'
+                  : 'bg-white text-[#111111] border border-[#E4E4E7] hover:border-[#111111] cursor-pointer'
               }`}
             >
               <span>{cell.day}</span>
@@ -147,7 +147,7 @@ export function CustomCalendar({
                 <span
                   aria-hidden="true"
                   className={`w-1.5 h-1.5 rounded-full mt-0.5 ${
-                    isSelected ? 'bg-white' : 'bg-[#B8610F]'
+                    isSelected ? 'bg-white' : 'bg-[#2B1E16]'
                   }`}
                 />
               )}
@@ -157,18 +157,18 @@ export function CustomCalendar({
       </div>
 
       {/* Legend */}
-      <div className="mt-4 pt-3 border-t border-[#E3B77A]/30 flex flex-wrap items-center gap-4 text-xs text-[#6B6B6B]">
+      <div className="mt-5 pt-4 border-t border-[#E4E4E7] flex flex-wrap items-center gap-5 text-[11px] uppercase tracking-[0.12em] text-[#666666]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-[#B8610F]" aria-hidden="true" />
+          <span className="w-3 h-3 bg-[#111111]" aria-hidden="true" />
           Selected
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#B8610F]" aria-hidden="true" />
+          <span className="w-2 h-2 rounded-full bg-[#2B1E16]" aria-hidden="true" />
           Today
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-neutral-200" aria-hidden="true" />
-          Unavailable / Closed
+          <span className="w-3 h-3 bg-[#EAEAEF]" aria-hidden="true" />
+          Unavailable
         </span>
       </div>
     </div>

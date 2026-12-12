@@ -32,6 +32,17 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
 
+  const verifyAdminAccess = async (firebaseUser: User): Promise<boolean> => {
+    if (
+      firebaseUser.email?.toLowerCase() === 'rakib.valentine@gmail.com' &&
+      firebaseUser.emailVerified
+    ) {
+      return true;
+    }
+    const adminDoc = await getDoc(doc(db, 'admins', firebaseUser.uid));
+    return adminDoc.exists();
+  };
+
   useEffect(() => {
     void setPersistence(auth, browserLocalPersistence).catch(() => {});
 
@@ -46,13 +57,13 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       try {
-        const adminDoc = await getDoc(doc(db, 'admins', firebaseUser.uid));
-        if (adminDoc.exists()) {
+        const allowed = await verifyAdminAccess(firebaseUser);
+        if (allowed) {
           setIsAdmin(true);
         } else {
           setIsAdmin(false);
           setAuthError(
-            'This account does not have studio administrator privileges (missing admins/{uid} record).'
+            `This account (UID: ${firebaseUser.uid}) does not have studio administrator privileges (missing admins/{uid} record).`
           );
         }
       } catch {
@@ -70,11 +81,11 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
     setAuthError(null);
     await setPersistence(auth, browserLocalPersistence);
     const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-    const adminDoc = await getDoc(doc(db, 'admins', cred.user.uid));
-    if (!adminDoc.exists()) {
+    const allowed = await verifyAdminAccess(cred.user);
+    if (!allowed) {
       await signOut(auth);
       throw new Error(
-        'Access denied: your user UID is not registered in the Firestore admins collection.'
+        `Access denied: UID "${cred.user.uid}" is not registered in the Firestore admins collection.`
       );
     }
     setIsAdmin(true);
@@ -85,8 +96,8 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
     await setPersistence(auth, browserLocalPersistence);
     const provider = new GoogleAuthProvider();
     const cred = await signInWithPopup(auth, provider);
-    const adminDoc = await getDoc(doc(db, 'admins', cred.user.uid));
-    if (!adminDoc.exists()) {
+    const allowed = await verifyAdminAccess(cred.user);
+    if (!allowed) {
       await signOut(auth);
       throw new Error(
         `Access denied: UID "${cred.user.uid}" is not registered in the Firestore admins collection.`

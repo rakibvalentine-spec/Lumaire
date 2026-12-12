@@ -71,9 +71,11 @@ export function GalleryPage() {
       {/* Add URL Form */}
       <form
         onSubmit={handleAdd}
-        className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-5 sm:p-6 shadow-luxury space-y-4"
+        className="bg-white border border-[#E4E4E7] p-5 sm:p-6 space-y-4"
       >
-        <h2 className="font-display text-xl font-semibold text-[#141414]">Add Photo by URL</h2>
+        <h2 className="font-display text-lg font-bold uppercase text-[#111111]">
+          Add Photo by URL
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           <input
             type="text"
@@ -81,7 +83,7 @@ export function GalleryPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Caption / Title"
-            className="px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+            className="px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
           />
           <input
             type="text"
@@ -89,7 +91,7 @@ export function GalleryPage() {
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             placeholder="Category (e.g. Skincare)"
-            className="px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+            className="px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
           />
           <input
             type="text"
@@ -97,12 +99,12 @@ export function GalleryPage() {
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
             placeholder="Image URL (https://...)"
-            className="px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+            className="px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
           />
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] disabled:opacity-60 text-white text-sm font-medium inline-flex items-center justify-center gap-2"
+            className="px-5 py-2.5 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-50 text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
             <span>Add Photo</span>
@@ -112,12 +114,12 @@ export function GalleryPage() {
 
       {/* Grid */}
       {loading ? (
-        <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#6B6B6B]">
-          <Loader2 className="w-5 h-5 animate-spin text-[#B8610F]" />
+        <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#666666]">
+          <Loader2 className="w-5 h-5 animate-spin text-[#111111]" />
           <span>Loading gallery...</span>
         </div>
       ) : items.length === 0 ? (
-        <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-10 text-center text-sm text-[#6B6B6B]">
+        <div className="bg-white border border-[#E4E4E7] p-10 text-center text-sm text-[#666666]">
           No gallery items stored in Firestore yet.
         </div>
       ) : (
@@ -125,23 +127,27 @@ export function GalleryPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-[20px] border border-[#E3B77A]/70 overflow-hidden shadow-luxury flex flex-col justify-between"
+              className="bg-white border border-[#E4E4E7] overflow-hidden flex flex-col justify-between"
             >
-              <div className="aspect-[4/3] bg-[#F7F6F4] overflow-hidden">
+              <div className="aspect-[4/3] bg-[#F5F5F6] overflow-hidden">
                 <SafeImage src={item.imageUrl} alt={item.title} className="w-full h-full object-cover" />
               </div>
               <div className="p-4 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-medium text-[#B8610F]">{item.category}</div>
-                  <div className="text-sm font-semibold text-[#141414] truncate">{item.title}</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+                    {item.category}
+                  </div>
+                  <div className="text-sm font-semibold text-[#111111] truncate mt-0.5">
+                    {item.title}
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleDelete(item.id)}
-                  className="p-2 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 shrink-0"
+                  className="p-2 border border-red-200 text-red-600 hover:bg-red-50 shrink-0 cursor-pointer"
                   aria-label={`Delete ${item.title}`}
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                 </button>
               </div>
             </div>

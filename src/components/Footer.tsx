@@ -27,7 +27,7 @@ export function Footer({ settings }: FooterProps) {
       setEmail('');
       setStatusMsg({
         type: 'ok',
-        text: 'Thank you for joining the Lumière wellness journal.',
+        text: 'Thank you for joining the Lumière journal.',
       });
     } catch (err) {
       setStatusMsg({
@@ -42,22 +42,25 @@ export function Footer({ settings }: FooterProps) {
   const instagramHandle = settings.instagram.replace(/^@/, '');
 
   return (
-    <footer className="px-4 sm:px-6 lg:px-8 pt-10 pb-8">
-      <div className="max-w-[1320px] mx-auto bg-white rounded-[24px] border border-[#E3B77A]/70 shadow-luxury overflow-hidden">
-        <div className="p-6 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+    <footer className="espresso-gradient text-white">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/15">
           {/* Brand & Newsletter */}
-          <div className="md:col-span-5 space-y-4">
-            <BrandLogo />
-            <p className="text-sm text-[#6B6B6B] max-w-sm leading-relaxed">
-              Your trusted beauty and wellness sanctuary in Los Angeles for healthier hair, radiant
-              skin, and mindful restoration.
+          <div className="md:col-span-5 space-y-5">
+            <BrandLogo variant="light" />
+            <p className="text-sm text-white/70 max-w-sm leading-relaxed">
+              A calm, sunlit beauty sanctuary in Los Angeles dedicated to
+              bare-skin radiance, effortless hair, and mindful self-care.
             </p>
 
-            <form onSubmit={handleSubscribe} className="max-w-sm pt-2">
-              <label htmlFor="footer-newsletter" className="sr-only">
-                Subscribe to studio updates
+            <form onSubmit={handleSubscribe} className="max-w-sm pt-1">
+              <label
+                htmlFor="footer-newsletter"
+                className="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/60 mb-2"
+              >
+                Studio Journal &amp; Seasonal Offers
               </label>
-              <div className="flex items-center rounded-full border border-[#E3B77A] bg-[#F7F6F4] p-1 focus-within:ring-2 focus-within:ring-[#B8610F]">
+              <div className="flex items-stretch border border-white/25 bg-white/5 focus-within:border-white/70">
                 <input
                   id="footer-newsletter"
                   type="email"
@@ -65,12 +68,12 @@ export function Footer({ settings }: FooterProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="flex-1 min-w-0 bg-transparent px-4 py-2 text-sm text-[#141414] placeholder:text-[#6B6B6B] focus:outline-none"
+                  className="flex-1 min-w-0 bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] disabled:opacity-60 text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
+                  className="px-5 py-2.5 bg-white text-[#111111] hover:bg-white/90 disabled:opacity-60 text-xs font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                   <span>Subscribe</span>
@@ -78,8 +81,8 @@ export function Footer({ settings }: FooterProps) {
               </div>
               {statusMsg && (
                 <p
-                  className={`mt-2 text-xs flex items-center gap-1 ${
-                    statusMsg.type === 'ok' ? 'text-emerald-700' : 'text-red-600'
+                  className={`mt-2.5 text-xs flex items-center gap-1.5 ${
+                    statusMsg.type === 'ok' ? 'text-emerald-300' : 'text-red-300'
                   }`}
                 >
                   {statusMsg.type === 'ok' && <Check className="w-3.5 h-3.5" />}
@@ -91,27 +94,27 @@ export function Footer({ settings }: FooterProps) {
 
           {/* Link Columns */}
           <div className="md:col-span-2">
-            <h3 className="font-display text-base font-semibold text-[#141414] mb-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-4">
               Services
             </h3>
-            <ul className="space-y-2 text-sm text-[#6B6B6B]">
+            <ul className="space-y-2.5 text-sm text-white/80">
               <li>
-                <a href="#services" className="hover:text-[#B8610F] transition-colors">
-                  Haircut &amp; Styling
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-[#B8610F] transition-colors">
+                <a href="#services" className="hover:text-white transition-colors">
                   Facial &amp; Skincare
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#B8610F] transition-colors">
+                <a href="#services" className="hover:text-white transition-colors">
+                  Haircut &amp; Styling
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="hover:text-white transition-colors">
                   Nails &amp; Manicure
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#B8610F] transition-colors">
+                <a href="#services" className="hover:text-white transition-colors">
                   Brows &amp; Lashes
                 </a>
               </li>
@@ -119,87 +122,92 @@ export function Footer({ settings }: FooterProps) {
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="font-display text-base font-semibold text-[#141414] mb-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-4">
               Studio
             </h3>
-            <ul className="space-y-2 text-sm text-[#6B6B6B]">
+            <ul className="space-y-2.5 text-sm text-white/80">
               <li>
-                <a href="#about" className="hover:text-[#B8610F] transition-colors">
+                <a href="#about" className="hover:text-white transition-colors">
                   About Us
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-[#B8610F] transition-colors">
+                <a href="#story" className="hover:text-white transition-colors">
+                  Our Story
+                </a>
+              </li>
+              <li>
+                <a href="#reviews" className="hover:text-white transition-colors">
+                  Real Results
+                </a>
+              </li>
+              <li>
+                <a href="#team" className="hover:text-white transition-colors">
+                  Specialists
+                </a>
+              </li>
+              <li>
+                <a href="#gallery" className="hover:text-white transition-colors">
                   Gallery
                 </a>
               </li>
               <li>
-                <a href="#team" className="hover:text-[#B8610F] transition-colors">
-                  Meet Our Team
-                </a>
-              </li>
-              <li>
-                <a href="#reviews" className="hover:text-[#B8610F] transition-colors">
-                  Client Reviews
-                </a>
-              </li>
-              <li>
-                <a href="#booking" className="hover:text-[#B8610F] transition-colors">
+                <a href="#booking" className="hover:text-white transition-colors">
                   Book Appointment
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-2.5">
-            <h3 className="font-display text-base font-semibold text-[#141414] mb-3">
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-4">
               Contact
             </h3>
             <a
               href={`tel:${settings.phone.replace(/[^+\d]/g, '')}`}
-              className="flex items-center gap-2 text-sm text-[#6B6B6B] hover:text-[#B8610F] transition-colors"
+              className="flex items-center gap-2.5 text-sm text-white/80 hover:text-white transition-colors"
             >
-              <Phone className="w-4 h-4 text-[#B8610F] shrink-0" />
+              <Phone className="w-4 h-4 text-white/60 shrink-0" strokeWidth={1.5} />
               <span className="tabular-nums">{settings.phone}</span>
             </a>
             <a
               href={`mailto:${settings.email}`}
-              className="flex items-center gap-2 text-sm text-[#6B6B6B] hover:text-[#B8610F] transition-colors"
+              className="flex items-center gap-2.5 text-sm text-white/80 hover:text-white transition-colors"
             >
-              <Mail className="w-4 h-4 text-[#B8610F] shrink-0" />
+              <Mail className="w-4 h-4 text-white/60 shrink-0" strokeWidth={1.5} />
               <span className="truncate">{settings.email}</span>
             </a>
-            <div className="flex items-start gap-2 text-sm text-[#6B6B6B]">
-              <MapPin className="w-4 h-4 text-[#B8610F] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 text-sm text-white/75">
+              <MapPin className="w-4 h-4 text-white/60 shrink-0 mt-0.5" strokeWidth={1.5} />
               <span>{settings.address}</span>
             </div>
 
-            <div className="pt-2 flex items-center gap-2.5">
+            <div className="pt-3 flex items-center gap-2.5">
               <a
                 href={`https://instagram.com/${instagramHandle}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 rounded-full border border-[#E3B77A] text-[#4A2508] hover:bg-[#B8610F] hover:text-white hover:border-[#B8610F] inline-flex items-center justify-center transition-colors"
+                className="w-9 h-9 border border-white/25 text-white/85 hover:bg-white hover:text-[#111111] hover:border-white inline-flex items-center justify-center transition-colors"
               >
-                <Instagram className="w-4 h-4" />
+                <Instagram className="w-4 h-4" strokeWidth={1.5} />
               </a>
               <a
                 href={`mailto:${settings.email}`}
                 aria-label="Email Lumière Beauty Studio"
-                className="w-9 h-9 rounded-full border border-[#E3B77A] text-[#4A2508] hover:bg-[#B8610F] hover:text-white hover:border-[#B8610F] inline-flex items-center justify-center transition-colors"
+                className="w-9 h-9 border border-white/25 text-white/85 hover:bg-white hover:text-[#111111] hover:border-white inline-flex items-center justify-center transition-colors"
               >
-                <Mail className="w-4 h-4" />
+                <Mail className="w-4 h-4" strokeWidth={1.5} />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="bg-[#8F4A08] text-[#FFF3EA] px-6 py-3.5 text-center text-xs flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
           <span>
             © {new Date().getFullYear()} {settings.studioName}. All rights reserved.
           </span>
-          <span className="text-[#FFF3EA]/85">
+          <span>
             Lumière Beauty Studio is a fictional business created for design practice.
           </span>
         </div>

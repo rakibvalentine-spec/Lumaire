@@ -97,7 +97,6 @@ export function BookingSection({
   const [lookupError, setLookupError] = useState<string | null>(null);
   const [lookupResult, setLookupResult] = useState<BookingLookup | null>(null);
 
-  // Handle preselection from service/team cards
   useEffect(() => {
     if (preselectedServiceId) {
       setMode('book');
@@ -117,7 +116,6 @@ export function BookingSection({
     }
   }, [preselectedStaffId]);
 
-  // Default to the first available non-disabled date when reaching Step 2
   useEffect(() => {
     if (!selectedDate) {
       const d = new Date();
@@ -132,7 +130,6 @@ export function BookingSection({
     }
   }, [selectedDate, settings]);
 
-  // Load booked slots whenever selectedDate changes
   useEffect(() => {
     if (!selectedDate) return;
     let cancelled = false;
@@ -189,7 +186,6 @@ export function BookingSection({
     });
   }, [selectedService, selectedDate, selectedStaffId, settings, team, bookedSlots]);
 
-  // Re-validate selectedTime if staff selection changes
   useEffect(() => {
     if (selectedTime && timeSlots.length > 0) {
       const stillFree = timeSlots.find((t) => t.time === selectedTime && t.available);
@@ -247,7 +243,6 @@ export function BookingSection({
         customerEmail: customerEmail.trim().toLowerCase(),
       });
 
-      // Refresh booked slots in background
       fetchBookedSlotsForDate(selectedDate).then(setBookedSlots).catch(() => {});
     } catch (err) {
       const msg =
@@ -313,39 +308,45 @@ export function BookingSection({
   };
 
   return (
-    <section id="booking" className="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-      <div className="max-w-[1160px] mx-auto">
-        {/* Section Heading & Mode Toggle */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <section id="booking" className="bg-[#F5F5F6] py-20 sm:py-28 border-t border-[#E4E4E7]">
+      <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
+        {/* Section Header & Mode Toggle */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-semibold leading-[1.1] text-[#141414]">
-              Online Appointment Booking
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#666666]">
+              Reservations
+            </p>
+            <h2 className="font-display font-bold uppercase text-[#111111] tracking-[-0.02em] text-3xl sm:text-5xl mt-2">
+              BOOK AN APPOINTMENT
             </h2>
-            <p className="text-base text-[#6B6B6B] mt-2">
-              Reserve your visit in minutes with live studio availability. Appointments require{' '}
-              {settings.minNoticeHours} hours notice.
+            <p className="text-sm text-[#666666] mt-2.5">
+              Live studio availability · Appointments require at least{' '}
+              <span className="tabular-nums font-medium text-[#111111]">
+                {settings.minNoticeHours}
+              </span>{' '}
+              hours notice.
             </p>
           </div>
 
-          <div className="inline-flex p-1 rounded-full bg-white border border-[#E3B77A]/70 shadow-sm shrink-0 self-start">
+          <div className="inline-flex border border-[#E4E4E7] bg-white self-start shrink-0">
             <button
               type="button"
               onClick={() => setMode('book')}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap cursor-pointer ${
                 mode === 'book'
-                  ? 'bg-[#B8610F] text-white'
-                  : 'text-[#4A2508] hover:bg-[#FFF3EA]'
+                  ? 'bg-[#111111] text-white'
+                  : 'text-[#666666] hover:text-[#111111]'
               }`}
             >
-              New Appointment
+              New Booking
             </button>
             <button
               type="button"
               onClick={() => setMode('lookup')}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap cursor-pointer ${
                 mode === 'lookup'
-                  ? 'bg-[#B8610F] text-white'
-                  : 'text-[#4A2508] hover:bg-[#FFF3EA]'
+                  ? 'bg-[#111111] text-white'
+                  : 'text-[#666666] hover:text-[#111111]'
               }`}
             >
               Check My Booking
@@ -355,11 +356,11 @@ export function BookingSection({
 
         {/* Lookup Mode */}
         {mode === 'lookup' ? (
-          <div className="bg-white rounded-[24px] border border-[#E3B77A]/80 p-6 sm:p-10 shadow-luxury max-w-2xl mx-auto">
-            <h3 className="font-display text-2xl font-semibold text-[#141414] mb-2">
+          <div className="bg-white border border-[#E4E4E7] p-6 sm:p-10 max-w-2xl mx-auto">
+            <h3 className="font-display text-2xl font-bold uppercase text-[#111111] mb-2">
               Check Appointment Status
             </h3>
-            <p className="text-sm text-[#6B6B6B] mb-6">
+            <p className="text-sm text-[#666666] mb-6">
               Enter your booking reference code (for example, LUM-7K3X9) and the email address used
               at booking.
             </p>
@@ -369,7 +370,7 @@ export function BookingSection({
                 <div>
                   <label
                     htmlFor="lookup-ref"
-                    className="block text-xs font-semibold text-[#4A2508] mb-1.5"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
                   >
                     Reference Code
                   </label>
@@ -380,13 +381,13 @@ export function BookingSection({
                     value={lookupRef}
                     onChange={(e) => setLookupRef(e.target.value.toUpperCase())}
                     placeholder="LUM-7K3X9"
-                    className="w-full px-4 py-3 rounded-xl border border-[#E3B77A]/80 bg-[#F7F6F4] text-sm font-mono-num text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#B8610F] focus:bg-white"
+                    className="w-full px-4 py-3 border border-[#E4E4E7] bg-[#F5F5F6] text-sm font-mono-num text-[#111111] focus:outline-none focus:border-[#111111] focus:bg-white"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="lookup-email"
-                    className="block text-xs font-semibold text-[#4A2508] mb-1.5"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
                   >
                     Booking Email
                   </label>
@@ -397,7 +398,7 @@ export function BookingSection({
                     value={lookupEmail}
                     onChange={(e) => setLookupEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-4 py-3 rounded-xl border border-[#E3B77A]/80 bg-[#F7F6F4] text-sm text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#B8610F] focus:bg-white"
+                    className="w-full px-4 py-3 border border-[#E4E4E7] bg-[#F5F5F6] text-sm text-[#111111] focus:outline-none focus:border-[#111111] focus:bg-white"
                   />
                 </div>
               </div>
@@ -405,7 +406,7 @@ export function BookingSection({
               {lookupError && (
                 <div
                   role="alert"
-                  className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700"
+                  className="p-3.5 bg-red-50 border border-red-200 text-xs sm:text-sm text-red-800"
                 >
                   {lookupError}
                 </div>
@@ -414,55 +415,67 @@ export function BookingSection({
               <button
                 type="submit"
                 disabled={lookupLoading}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] disabled:opacity-60 text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-50 text-white text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer"
               >
                 {lookupLoading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Search className="w-4 h-4" />
+                  <Search className="w-4 h-4" strokeWidth={1.5} />
                 )}
                 <span>Look Up Booking</span>
               </button>
             </form>
 
             {lookupResult && (
-              <div className="mt-6 pt-6 border-t border-[#E3B77A]/40">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span className="font-mono-num text-base font-semibold text-[#4A2508]">
+              <div className="mt-8 pt-6 border-t border-[#E4E4E7]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                  <span className="font-mono-num text-base font-bold text-[#111111]">
                     {lookupResult.referenceCode}
                   </span>
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-semibold capitalize ${
+                    className={`px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] border ${
                       lookupResult.status === 'confirmed'
-                        ? 'bg-emerald-100 text-emerald-800'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                         : lookupResult.status === 'completed'
-                        ? 'bg-amber-100 text-[#4A2508]'
+                        ? 'bg-[#F5F5F6] text-[#111111] border-[#E4E4E7]'
                         : lookupResult.status === 'cancelled'
-                        ? 'bg-red-100 text-red-800'
-                        : 'bg-[#FFF3EA] text-[#B8610F] border border-[#E3B77A]'
+                        ? 'bg-red-50 text-red-800 border-red-200'
+                        : 'bg-[#2B1E16] text-white border-[#2B1E16]'
                     }`}
                   >
                     {lookupResult.status}
                   </span>
                 </div>
-                <dl className="grid grid-cols-2 gap-3 text-sm">
+                <dl className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <dt className="text-xs text-[#6B6B6B]">Service</dt>
-                    <dd className="font-medium text-[#141414]">{lookupResult.serviceName}</dd>
+                    <dt className="text-[11px] uppercase tracking-[0.14em] text-[#666666]">
+                      Service
+                    </dt>
+                    <dd className="font-medium text-[#111111] mt-0.5">
+                      {lookupResult.serviceName}
+                    </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#6B6B6B]">Specialist</dt>
-                    <dd className="font-medium text-[#141414]">{lookupResult.staffName}</dd>
+                    <dt className="text-[11px] uppercase tracking-[0.14em] text-[#666666]">
+                      Specialist
+                    </dt>
+                    <dd className="font-medium text-[#111111] mt-0.5">
+                      {lookupResult.staffName}
+                    </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#6B6B6B]">Date</dt>
-                    <dd className="font-medium text-[#141414]">
+                    <dt className="text-[11px] uppercase tracking-[0.14em] text-[#666666]">
+                      Date
+                    </dt>
+                    <dd className="font-medium text-[#111111] mt-0.5">
                       {formatDateDisplay(lookupResult.date)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#6B6B6B]">Time</dt>
-                    <dd className="font-medium text-[#141414] tabular-nums">
+                    <dt className="text-[11px] uppercase tracking-[0.14em] text-[#666666]">
+                      Time
+                    </dt>
+                    <dd className="font-medium text-[#111111] tabular-nums mt-0.5">
                       {formatTimeDisplay(lookupResult.time)} ({lookupResult.serviceDuration} min)
                     </dd>
                   </div>
@@ -472,53 +485,63 @@ export function BookingSection({
           </div>
         ) : confirmation ? (
           /* Booking Success Screen */
-          <div className="bg-white rounded-[24px] border border-[#E3B77A] p-6 sm:p-10 shadow-luxury max-w-2xl mx-auto text-center">
-            <div className="w-16 h-16 rounded-full bg-[#FFF3EA] border border-[#E3B77A] text-[#B8610F] flex items-center justify-center mx-auto mb-5">
-              <CheckCircle2 className="w-8 h-8" strokeWidth={1.75} />
+          <div className="bg-white border border-[#E4E4E7] p-6 sm:p-10 max-w-2xl mx-auto text-center">
+            <div className="w-14 h-14 border border-[#111111] text-[#111111] flex items-center justify-center mx-auto mb-5">
+              <CheckCircle2 className="w-7 h-7" strokeWidth={1.5} />
             </div>
 
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#B8610F] mb-1">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#666666] mb-1">
               Appointment Request Received
             </p>
-            <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#141414] mb-2">
-              We Look Forward to Welcoming You
+            <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase text-[#111111] mb-2">
+              WE LOOK FORWARD TO WELCOMING YOU
             </h3>
-            <p className="text-sm text-[#6B6B6B] mb-6">
-              Save your booking reference code below. Our concierge team will confirm your visit
+            <p className="text-sm text-[#666666] mb-6">
+              Save your booking reference code below. Our studio concierge will confirm your visit
               shortly.
             </p>
 
-            <div className="inline-block bg-[#FFF3EA] border border-[#E3B77A] rounded-2xl px-6 py-3 mb-6">
-              <div className="text-[11px] uppercase tracking-wider text-[#6B6B6B]">
+            <div className="inline-block bg-[#F5F5F6] border border-[#E4E4E7] px-8 py-4 mb-6">
+              <div className="text-[10px] uppercase tracking-[0.2em] text-[#666666]">
                 Booking Reference
               </div>
-              <div className="font-mono-num text-2xl font-bold text-[#4A2508] tracking-wide">
+              <div className="font-mono-num text-2xl font-bold text-[#111111] tracking-wider mt-1">
                 {confirmation.referenceCode}
               </div>
             </div>
 
-            <div className="bg-[#F7F6F4] rounded-2xl border border-[#E3B77A]/50 p-5 text-left mb-7">
+            <div className="bg-[#F5F5F6] border border-[#E4E4E7] p-6 text-left mb-8">
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
-                  <dt className="text-xs text-[#6B6B6B]">Treatment</dt>
-                  <dd className="font-semibold text-[#141414]">
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-[#666666]">
+                    Treatment
+                  </dt>
+                  <dd className="font-semibold text-[#111111] mt-0.5">
                     {confirmation.service.name} (${confirmation.service.price}
                     {confirmation.service.priceSuffix})
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#6B6B6B]">Specialist</dt>
-                  <dd className="font-semibold text-[#141414]">{confirmation.staffName}</dd>
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-[#666666]">
+                    Specialist
+                  </dt>
+                  <dd className="font-semibold text-[#111111] mt-0.5">
+                    {confirmation.staffName}
+                  </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#6B6B6B]">Date &amp; Time</dt>
-                  <dd className="font-semibold text-[#141414]">
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-[#666666]">
+                    Date &amp; Time
+                  </dt>
+                  <dd className="font-semibold text-[#111111] mt-0.5">
                     {formatDateDisplay(confirmation.date)} at {formatTimeDisplay(confirmation.time)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#6B6B6B]">Guest</dt>
-                  <dd className="font-semibold text-[#141414]">
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-[#666666]">
+                    Guest
+                  </dt>
+                  <dd className="font-semibold text-[#111111] mt-0.5">
                     {confirmation.customerName} ({confirmation.customerEmail})
                   </dd>
                 </div>
@@ -529,15 +552,15 @@ export function BookingSection({
               <button
                 type="button"
                 onClick={handleDownloadIcs}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer"
               >
-                <CalendarPlus className="w-4 h-4" />
-                <span>Add to calendar (.ics)</span>
+                <CalendarPlus className="w-4 h-4" strokeWidth={1.5} />
+                <span>Add to Calendar (.ics)</span>
               </button>
               <button
                 type="button"
                 onClick={resetBookingFlow}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#B8610F] text-[#B8610F] hover:bg-[#FFF3EA] text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 border border-[#111111] text-[#111111] hover:bg-[#F5F5F6] text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer"
               >
                 <span>Book Another Appointment</span>
               </button>
@@ -545,9 +568,9 @@ export function BookingSection({
           </div>
         ) : (
           /* 6-Step Multi-Step Stepper */
-          <div className="bg-white rounded-[24px] border border-[#E3B77A]/80 shadow-luxury overflow-hidden">
+          <div className="bg-white border border-[#E4E4E7] overflow-hidden">
             {/* Progress Stepper Bar */}
-            <div className="bg-[#F7F6F4] border-b border-[#E3B77A]/40 px-4 sm:px-8 py-4">
+            <div className="bg-white border-b border-[#E4E4E7] px-4 sm:px-8 py-4">
               <ol className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                 {STEPS.map((s) => {
                   const isCurrent = step === s.id;
@@ -559,26 +582,28 @@ export function BookingSection({
                         type="button"
                         disabled={!canJump}
                         onClick={() => canJump && setStep(s.id)}
-                        className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-left transition-colors ${
+                        className={`w-full flex items-center gap-2 px-2.5 py-2 border text-left transition-colors ${
                           isCurrent
-                            ? 'bg-[#B8610F] text-white'
+                            ? 'bg-[#111111] border-[#111111] text-white'
                             : isCompleted
-                            ? 'bg-white text-[#4A2508] border border-[#E3B77A]/70 hover:bg-[#FFF3EA]'
-                            : 'text-[#6B6B6B] opacity-70 cursor-default'
+                            ? 'bg-[#F5F5F6] text-[#111111] border-[#E4E4E7] hover:border-[#111111] cursor-pointer'
+                            : 'border-transparent text-[#888888] cursor-default'
                         }`}
                       >
                         <span
-                          className={`w-6 h-6 rounded-full text-xs font-semibold inline-flex items-center justify-center shrink-0 tabular-nums ${
+                          className={`w-5 h-5 text-[11px] font-semibold inline-flex items-center justify-center shrink-0 tabular-nums ${
                             isCurrent
-                              ? 'bg-white text-[#B8610F]'
+                              ? 'bg-white text-[#111111]'
                               : isCompleted
-                              ? 'bg-[#FFF3EA] text-[#B8610F]'
-                              : 'bg-neutral-200 text-[#6B6B6B]'
+                              ? 'bg-[#111111] text-white'
+                              : 'bg-[#F5F5F6] text-[#666666]'
                           }`}
                         >
-                          {isCompleted ? <Check className="w-3.5 h-3.5" /> : s.id}
+                          {isCompleted ? <Check className="w-3 h-3" /> : s.id}
                         </span>
-                        <span className="text-xs font-medium truncate">{s.label}</span>
+                        <span className="text-[11px] font-medium uppercase tracking-[0.12em] truncate">
+                          {s.label}
+                        </span>
                       </button>
                     </li>
                   );
@@ -591,17 +616,17 @@ export function BookingSection({
               {/* STEP 1: Choose Service */}
               {step === 1 && (
                 <div>
-                  <h3 className="font-display text-2xl font-semibold text-[#141414] mb-1">
-                    1. Choose Your Treatment
+                  <h3 className="font-display text-2xl font-bold uppercase text-[#111111] mb-1">
+                    01. Choose Your Treatment
                   </h3>
-                  <p className="text-sm text-[#6B6B6B] mb-6">
-                    Select a service from our curated studio menu.
+                  <p className="text-sm text-[#666666] mb-7">
+                    Select a treatment from our studio menu to view live availability.
                   </p>
 
-                  <div className="space-y-6">
+                  <div className="space-y-8">
                     {groupedServices.map((group) => (
                       <div key={group.category}>
-                        <h4 className="font-display text-lg font-semibold text-[#4A2508] mb-3">
+                        <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#666666] pb-2 border-b border-[#E4E4E7] mb-3">
                           {group.category}
                         </h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -616,23 +641,23 @@ export function BookingSection({
                                   setSelectedTime('');
                                   setStep(2);
                                 }}
-                                className={`text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8610F] ${
+                                className={`text-left p-4 border transition-colors flex items-center justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#111111] ${
                                   selected
-                                    ? 'border-[#B8610F] bg-[#FFF3EA]'
-                                    : 'border-[#E3B77A]/60 bg-white hover:border-[#B8610F] hover:bg-[#FFF3EA]/40'
+                                    ? 'border-[#111111] bg-[#F5F5F6]'
+                                    : 'border-[#E4E4E7] bg-white hover:border-[#111111]'
                                 }`}
                               >
                                 <div className="min-w-0">
-                                  <div className="font-semibold text-sm sm:text-base text-[#141414] truncate">
+                                  <div className="font-display text-base font-bold uppercase text-[#111111] truncate">
                                     {svc.name}
                                   </div>
-                                  <div className="text-xs text-[#6B6B6B] mt-0.5 flex items-center gap-2">
-                                    <span>{svc.durationMinutes} min</span>
+                                  <div className="text-xs text-[#666666] mt-1 flex items-center gap-2">
+                                    <span className="tabular-nums">{svc.durationMinutes} min</span>
                                     <span aria-hidden="true">·</span>
                                     <span className="truncate">{svc.description}</span>
                                   </div>
                                 </div>
-                                <div className="font-display text-xl font-bold text-[#B8610F] shrink-0 tabular-nums">
+                                <div className="font-display text-xl font-bold text-[#111111] shrink-0 tabular-nums">
                                   ${svc.price}
                                   {svc.priceSuffix}
                                 </div>
@@ -650,10 +675,10 @@ export function BookingSection({
               {step === 2 && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                   <div className="lg:col-span-7">
-                    <h3 className="font-display text-2xl font-semibold text-[#141414] mb-1">
-                      2. Choose a Date
+                    <h3 className="font-display text-2xl font-bold uppercase text-[#111111] mb-1">
+                      02. Choose a Date
                     </h3>
-                    <p className="text-sm text-[#6B6B6B] mb-5">
+                    <p className="text-sm text-[#666666] mb-5">
                       Past dates, closed studio days, and blocked holidays are disabled.
                     </p>
                     <CustomCalendar
@@ -666,13 +691,13 @@ export function BookingSection({
                     />
                   </div>
 
-                  <div className="lg:col-span-5 bg-[#FFF3EA]/70 rounded-2xl border border-[#E3B77A]/60 p-5">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#B8610F] mb-2">
+                  <div className="lg:col-span-5 bg-[#F5F5F6] border border-[#E4E4E7] p-6">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#666666] mb-3">
                       Selected Service
                     </div>
                     {selectedService && (
-                      <div className="flex items-center gap-3.5 mb-5">
-                        <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-[#E3B77A]/50">
+                      <div className="flex items-center gap-4 mb-5">
+                        <div className="w-16 h-16 overflow-hidden shrink-0 border border-[#E4E4E7] bg-white">
                           <SafeImage
                             src={selectedService.imageUrl}
                             alt={selectedService.name}
@@ -680,10 +705,10 @@ export function BookingSection({
                           />
                         </div>
                         <div>
-                          <div className="font-display text-lg font-semibold text-[#141414]">
+                          <div className="font-display text-lg font-bold uppercase text-[#111111]">
                             {selectedService.name}
                           </div>
-                          <div className="text-xs text-[#6B6B6B] tabular-nums">
+                          <div className="text-xs text-[#666666] tabular-nums mt-0.5">
                             {selectedService.durationMinutes} min · ${selectedService.price}
                             {selectedService.priceSuffix}
                           </div>
@@ -691,9 +716,11 @@ export function BookingSection({
                       </div>
                     )}
 
-                    <div className="pt-4 border-t border-[#E3B77A]/40">
-                      <div className="text-xs text-[#6B6B6B] mb-1">Chosen Date</div>
-                      <div className="font-semibold text-base text-[#141414]">
+                    <div className="pt-4 border-t border-[#E4E4E7]">
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-[#666666] mb-1">
+                        Chosen Date
+                      </div>
+                      <div className="font-semibold text-base text-[#111111]">
                         {selectedDate ? formatDateDisplay(selectedDate) : 'Select a date'}
                       </div>
                     </div>
@@ -702,19 +729,19 @@ export function BookingSection({
                       <button
                         type="button"
                         onClick={() => setStep(1)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#E3B77A] text-sm font-medium text-[#4A2508] hover:bg-white transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#E4E4E7] bg-white text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
                       >
-                        <ArrowLeft className="w-4 h-4" />
+                        <ArrowLeft className="w-3.5 h-3.5" />
                         <span>Back</span>
                       </button>
                       <button
                         type="button"
                         disabled={!selectedDate || isDateDisabled(selectedDate, settings)}
                         onClick={() => setStep(3)}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-40 text-white text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer"
                       >
                         <span>Choose Time</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -724,34 +751,33 @@ export function BookingSection({
               {/* STEP 3: Choose Time Slot */}
               {step === 3 && (
                 <div>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                      <h3 className="font-display text-2xl font-semibold text-[#141414] mb-1">
-                        3. Choose a Time Slot
+                      <h3 className="font-display text-2xl font-bold uppercase text-[#111111] mb-1">
+                        03. Choose a Time Slot
                       </h3>
-                      <p className="text-sm text-[#6B6B6B]">
+                      <p className="text-sm text-[#666666]">
                         Available start times for{' '}
-                        <span className="font-medium text-[#141414]">
+                        <span className="font-medium text-[#111111]">
                           {formatDateDisplay(selectedDate)}
                         </span>{' '}
                         ({selectedService?.durationMinutes} min session).
                       </p>
                     </div>
 
-                    {/* Optional quick specialist filter right above slots */}
                     {eligibleStaffForServiceAndDate.length > 0 && (
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
                         <label
                           htmlFor="slot-staff-filter"
-                          className="text-xs text-[#6B6B6B] whitespace-nowrap"
+                          className="text-xs uppercase tracking-[0.14em] text-[#666666] whitespace-nowrap"
                         >
-                          Specialist:
+                          Specialist
                         </label>
                         <select
                           id="slot-staff-filter"
                           value={selectedStaffId}
                           onChange={(e) => setSelectedStaffId(e.target.value)}
-                          className="px-3 py-2 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-xs sm:text-sm text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#B8610F]"
+                          className="px-3 py-2 border border-[#E4E4E7] bg-[#F5F5F6] text-xs sm:text-sm text-[#111111] focus:outline-none focus:border-[#111111]"
                         >
                           <option value="any">No preference</option>
                           {eligibleStaffForServiceAndDate.map((m) => (
@@ -765,18 +791,18 @@ export function BookingSection({
                   </div>
 
                   {slotsError && (
-                    <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
+                    <div className="mb-4 p-3.5 bg-red-50 border border-red-200 text-sm text-red-800">
                       {slotsError}
                     </div>
                   )}
 
                   {loadingSlots ? (
-                    <div className="py-12 flex items-center justify-center gap-2 text-sm text-[#6B6B6B]">
-                      <Loader2 className="w-5 h-5 animate-spin text-[#B8610F]" />
+                    <div className="py-12 flex items-center justify-center gap-2 text-sm text-[#666666]">
+                      <Loader2 className="w-5 h-5 animate-spin text-[#111111]" />
                       <span>Checking live studio schedule...</span>
                     </div>
                   ) : timeSlots.length === 0 ? (
-                    <div className="p-8 rounded-2xl bg-[#F7F6F4] text-center text-sm text-[#6B6B6B]">
+                    <div className="p-8 bg-[#F5F5F6] border border-[#E4E4E7] text-center text-sm text-[#666666]">
                       No appointment times are available for this date. Please choose another day.
                     </div>
                   ) : (
@@ -789,12 +815,12 @@ export function BookingSection({
                             type="button"
                             disabled={!slot.available}
                             onClick={() => setSelectedTime(slot.time)}
-                            className={`px-3 py-3 rounded-full text-sm font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8610F] ${
+                            className={`px-3 py-3 text-sm font-medium tabular-nums border transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#111111] ${
                               isSelected
-                                ? 'bg-[#B8610F] text-white shadow-sm'
+                                ? 'bg-[#111111] border-[#111111] text-white'
                                 : !slot.available
-                                ? 'bg-neutral-100 text-neutral-400 line-through cursor-not-allowed'
-                                : 'bg-[#FFF3EA]/70 border border-[#E3B77A] text-[#4A2508] hover:bg-[#B8610F] hover:text-white'
+                                ? 'bg-[#F5F5F6] border-[#E4E4E7] text-[#A1A1AA] line-through cursor-not-allowed'
+                                : 'bg-white border-[#E4E4E7] text-[#111111] hover:border-[#111111] cursor-pointer'
                             }`}
                           >
                             {slot.label}
@@ -808,19 +834,19 @@ export function BookingSection({
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#E3B77A] text-sm font-medium text-[#4A2508] hover:bg-[#FFF3EA] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Change Date</span>
                     </button>
                     <button
                       type="button"
                       disabled={!selectedTime}
                       onClick={() => setStep(4)}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-40 text-white text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer"
                     >
                       <span>Choose Specialist</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -829,10 +855,10 @@ export function BookingSection({
               {/* STEP 4: Choose Team Member */}
               {step === 4 && (
                 <div>
-                  <h3 className="font-display text-2xl font-semibold text-[#141414] mb-1">
-                    4. Choose Your Specialist (Optional)
+                  <h3 className="font-display text-2xl font-bold uppercase text-[#111111] mb-1">
+                    04. Choose Your Specialist (Optional)
                   </h3>
-                  <p className="text-sm text-[#6B6B6B] mb-6">
+                  <p className="text-sm text-[#666666] mb-6">
                     Select a preferred specialist or choose “No preference” for the first available
                     artist.
                   </p>
@@ -841,20 +867,20 @@ export function BookingSection({
                     <button
                       type="button"
                       onClick={() => setSelectedStaffId('any')}
-                      className={`p-5 rounded-2xl border text-left transition-all flex flex-col justify-between ${
+                      className={`p-5 border text-left transition-colors flex flex-col justify-between cursor-pointer ${
                         selectedStaffId === 'any'
-                          ? 'border-[#B8610F] bg-[#FFF3EA]'
-                          : 'border-[#E3B77A]/60 bg-white hover:border-[#B8610F]'
+                          ? 'border-[#111111] bg-[#F5F5F6]'
+                          : 'border-[#E4E4E7] bg-white hover:border-[#111111]'
                       }`}
                     >
-                      <div className="w-12 h-12 rounded-full bg-[#F7F6F4] border border-[#E3B77A]/60 flex items-center justify-center text-[#B8610F] mb-3">
-                        <User className="w-5 h-5" />
+                      <div className="w-12 h-12 bg-[#F5F5F6] border border-[#E4E4E7] flex items-center justify-center text-[#111111] mb-4">
+                        <User className="w-5 h-5" strokeWidth={1.5} />
                       </div>
                       <div>
-                        <div className="font-display text-lg font-semibold text-[#141414]">
+                        <div className="font-display text-base font-bold uppercase text-[#111111]">
                           No Preference
                         </div>
-                        <p className="text-xs text-[#6B6B6B] mt-1">
+                        <p className="text-xs text-[#666666] mt-1">
                           Assign any available specialist for your treatment.
                         </p>
                       </div>
@@ -867,13 +893,13 @@ export function BookingSection({
                           key={member.id}
                           type="button"
                           onClick={() => setSelectedStaffId(member.id)}
-                          className={`p-5 rounded-2xl border text-left transition-all flex flex-col justify-between ${
+                          className={`p-5 border text-left transition-colors flex flex-col justify-between cursor-pointer ${
                             isSelected
-                              ? 'border-[#B8610F] bg-[#FFF3EA]'
-                              : 'border-[#E3B77A]/60 bg-white hover:border-[#B8610F]'
+                              ? 'border-[#111111] bg-[#F5F5F6]'
+                              : 'border-[#E4E4E7] bg-white hover:border-[#111111]'
                           }`}
                         >
-                          <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E3B77A] mb-3">
+                          <div className="w-12 h-12 overflow-hidden border border-[#E4E4E7] mb-4">
                             <SafeImage
                               src={member.photoUrl}
                               alt={member.name}
@@ -881,10 +907,10 @@ export function BookingSection({
                             />
                           </div>
                           <div>
-                            <div className="font-display text-lg font-semibold text-[#141414]">
+                            <div className="font-display text-base font-bold uppercase text-[#111111]">
                               {member.name}
                             </div>
-                            <p className="text-xs text-[#B8610F] font-medium mt-0.5">
+                            <p className="text-[11px] uppercase tracking-[0.12em] text-[#666666] mt-1">
                               {member.role}
                             </p>
                           </div>
@@ -897,18 +923,18 @@ export function BookingSection({
                     <button
                       type="button"
                       onClick={() => setStep(3)}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#E3B77A] text-sm font-medium text-[#4A2508] hover:bg-[#FFF3EA] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Back</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setStep(5)}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white text-sm font-medium transition-colors"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer"
                     >
                       <span>Your Details</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -917,10 +943,10 @@ export function BookingSection({
               {/* STEP 5: Customer Details */}
               {step === 5 && (
                 <div className="max-w-2xl">
-                  <h3 className="font-display text-2xl font-semibold text-[#141414] mb-1">
-                    5. Your Contact Details
+                  <h3 className="font-display text-2xl font-bold uppercase text-[#111111] mb-1">
+                    05. Your Contact Details
                   </h3>
-                  <p className="text-sm text-[#6B6B6B] mb-6">
+                  <p className="text-sm text-[#666666] mb-6">
                     We will use these details strictly for appointment confirmation and reminders.
                   </p>
 
@@ -928,7 +954,7 @@ export function BookingSection({
                     <div>
                       <label
                         htmlFor="booking-name"
-                        className="block text-xs font-semibold text-[#4A2508] mb-1.5"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
                       >
                         Full Name *
                       </label>
@@ -940,10 +966,10 @@ export function BookingSection({
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="Maya Lin"
-                        className="w-full px-4 py-3 rounded-xl border border-[#E3B77A]/80 bg-[#F7F6F4] text-sm text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#B8610F] focus:bg-white"
+                        className="w-full px-4 py-3 border border-[#E4E4E7] bg-[#F5F5F6] text-sm text-[#111111] focus:outline-none focus:border-[#111111] focus:bg-white"
                       />
                       {detailsErrors.name && (
-                        <p className="text-xs text-red-600 mt-1">{detailsErrors.name}</p>
+                        <p className="text-xs text-red-700 mt-1">{detailsErrors.name}</p>
                       )}
                     </div>
 
@@ -951,7 +977,7 @@ export function BookingSection({
                       <div>
                         <label
                           htmlFor="booking-phone"
-                          className="block text-xs font-semibold text-[#4A2508] mb-1.5"
+                          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
                         >
                           Phone Number *
                         </label>
@@ -963,17 +989,17 @@ export function BookingSection({
                           value={customerPhone}
                           onChange={(e) => setCustomerPhone(e.target.value)}
                           placeholder="+1 (323) 555-0192"
-                          className="w-full px-4 py-3 rounded-xl border border-[#E3B77A]/80 bg-[#F7F6F4] text-sm text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#B8610F] focus:bg-white"
+                          className="w-full px-4 py-3 border border-[#E4E4E7] bg-[#F5F5F6] text-sm text-[#111111] focus:outline-none focus:border-[#111111] focus:bg-white"
                         />
                         {detailsErrors.phone && (
-                          <p className="text-xs text-red-600 mt-1">{detailsErrors.phone}</p>
+                          <p className="text-xs text-red-700 mt-1">{detailsErrors.phone}</p>
                         )}
                       </div>
 
                       <div>
                         <label
                           htmlFor="booking-email"
-                          className="block text-xs font-semibold text-[#4A2508] mb-1.5"
+                          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
                         >
                           Email Address *
                         </label>
@@ -985,10 +1011,10 @@ export function BookingSection({
                           value={customerEmail}
                           onChange={(e) => setCustomerEmail(e.target.value)}
                           placeholder="maya@example.com"
-                          className="w-full px-4 py-3 rounded-xl border border-[#E3B77A]/80 bg-[#F7F6F4] text-sm text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#B8610F] focus:bg-white"
+                          className="w-full px-4 py-3 border border-[#E4E4E7] bg-[#F5F5F6] text-sm text-[#111111] focus:outline-none focus:border-[#111111] focus:bg-white"
                         />
                         {detailsErrors.email && (
-                          <p className="text-xs text-red-600 mt-1">{detailsErrors.email}</p>
+                          <p className="text-xs text-red-700 mt-1">{detailsErrors.email}</p>
                         )}
                       </div>
                     </div>
@@ -996,7 +1022,7 @@ export function BookingSection({
                     <div>
                       <label
                         htmlFor="booking-notes"
-                        className="block text-xs font-semibold text-[#4A2508] mb-1.5"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
                       >
                         Special Notes or Skin Sensitivities (Optional)
                       </label>
@@ -1007,7 +1033,7 @@ export function BookingSection({
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Allergies, preferred pressure, or hair inspiration notes..."
-                        className="w-full px-4 py-3 rounded-xl border border-[#E3B77A]/80 bg-[#F7F6F4] text-sm text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#B8610F] focus:bg-white"
+                        className="w-full px-4 py-3 border border-[#E4E4E7] bg-[#F5F5F6] text-sm text-[#111111] focus:outline-none focus:border-[#111111] focus:bg-white"
                       />
                     </div>
                   </div>
@@ -1016,19 +1042,19 @@ export function BookingSection({
                     <button
                       type="button"
                       onClick={() => setStep(4)}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#E3B77A] text-sm font-medium text-[#4A2508] hover:bg-[#FFF3EA] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Back</span>
                     </button>
                     <button
                       type="button"
                       disabled={!canProceedDetails}
                       onClick={() => setStep(6)}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-40 text-white text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer"
                     >
                       <span>Review Booking</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -1037,28 +1063,28 @@ export function BookingSection({
               {/* STEP 6: Review & Confirm */}
               {step === 6 && selectedService && (
                 <div className="max-w-2xl">
-                  <h3 className="font-display text-2xl font-semibold text-[#141414] mb-1">
-                    6. Review &amp; Confirm Appointment
+                  <h3 className="font-display text-2xl font-bold uppercase text-[#111111] mb-1">
+                    06. Review &amp; Confirm Appointment
                   </h3>
-                  <p className="text-sm text-[#6B6B6B] mb-6">
+                  <p className="text-sm text-[#666666] mb-6">
                     Please verify your appointment details before submitting.
                   </p>
 
-                  <div className="bg-[#F7F6F4] rounded-2xl border border-[#E3B77A]/70 p-6 mb-6">
-                    <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E3B77A]/35">
+                  <div className="bg-[#F5F5F6] border border-[#E4E4E7] p-6 mb-6">
+                    <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
                       <div>
-                        <div className="text-xs font-medium text-[#B8610F]">
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#666666]">
                           {selectedService.category}
                         </div>
-                        <h4 className="font-display text-2xl font-semibold text-[#141414]">
+                        <h4 className="font-display text-2xl font-bold uppercase text-[#111111] mt-1">
                           {selectedService.name}
                         </h4>
-                        <div className="text-xs text-[#6B6B6B] inline-flex items-center gap-1 mt-1">
-                          <Clock className="w-3.5 h-3.5 text-[#B8610F]" />
+                        <div className="text-xs text-[#666666] inline-flex items-center gap-1.5 mt-1 tabular-nums">
+                          <Clock className="w-3.5 h-3.5 text-[#111111]" strokeWidth={1.5} />
                           <span>{selectedService.durationMinutes} minutes</span>
                         </div>
                       </div>
-                      <div className="font-display text-3xl font-bold text-[#B8610F] tabular-nums">
+                      <div className="font-display text-3xl font-bold text-[#111111] tabular-nums">
                         ${selectedService.price}
                         {selectedService.priceSuffix}
                       </div>
@@ -1066,41 +1092,55 @@ export function BookingSection({
 
                     <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-sm">
                       <div>
-                        <dt className="text-xs text-[#6B6B6B]">Date</dt>
-                        <dd className="font-semibold text-[#141414]">
+                        <dt className="text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+                          Date
+                        </dt>
+                        <dd className="font-semibold text-[#111111] mt-0.5">
                           {formatDateDisplay(selectedDate)}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#6B6B6B]">Time</dt>
-                        <dd className="font-semibold text-[#141414] tabular-nums">
+                        <dt className="text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+                          Time
+                        </dt>
+                        <dd className="font-semibold text-[#111111] tabular-nums mt-0.5">
                           {formatTimeDisplay(selectedTime)}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#6B6B6B]">Specialist</dt>
-                        <dd className="font-semibold text-[#141414]">
+                        <dt className="text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+                          Specialist
+                        </dt>
+                        <dd className="font-semibold text-[#111111] mt-0.5">
                           {selectedStaffId === 'any'
                             ? 'No preference (First Available)'
                             : team.find((m) => m.id === selectedStaffId)?.name || 'Studio Specialist'}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#6B6B6B]">Guest</dt>
-                        <dd className="font-semibold text-[#141414]">{customerName}</dd>
+                        <dt className="text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+                          Guest
+                        </dt>
+                        <dd className="font-semibold text-[#111111] mt-0.5">{customerName}</dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#6B6B6B]">Phone</dt>
-                        <dd className="font-medium text-[#141414]">{customerPhone}</dd>
+                        <dt className="text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+                          Phone
+                        </dt>
+                        <dd className="font-medium text-[#111111] mt-0.5">{customerPhone}</dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#6B6B6B]">Email</dt>
-                        <dd className="font-medium text-[#141414]">{customerEmail}</dd>
+                        <dt className="text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+                          Email
+                        </dt>
+                        <dd className="font-medium text-[#111111] mt-0.5">{customerEmail}</dd>
                       </div>
                       {notes.trim() && (
                         <div className="sm:col-span-2">
-                          <dt className="text-xs text-[#6B6B6B]">Notes</dt>
-                          <dd className="text-[#141414]">{notes}</dd>
+                          <dt className="text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+                            Notes
+                          </dt>
+                          <dd className="text-[#111111] mt-0.5">{notes}</dd>
                         </div>
                       )}
                     </dl>
@@ -1109,7 +1149,7 @@ export function BookingSection({
                   {submitError && (
                     <div
                       role="alert"
-                      className="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700"
+                      className="mb-5 p-4 bg-red-50 border border-red-200 text-sm text-red-800"
                     >
                       {submitError}
                     </div>
@@ -1120,9 +1160,9 @@ export function BookingSection({
                       type="button"
                       disabled={submitting}
                       onClick={() => setStep(5)}
-                      className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border border-[#E3B77A] text-sm font-medium text-[#4A2508] hover:bg-[#FFF3EA] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-5 py-3 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Edit Details</span>
                     </button>
 
@@ -1130,7 +1170,7 @@ export function BookingSection({
                       type="button"
                       disabled={submitting}
                       onClick={handleConfirmBooking}
-                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] disabled:opacity-60 text-white text-sm sm:text-base font-medium transition-colors shadow-luxury"
+                      className="inline-flex items-center gap-2 px-7 py-3 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-50 text-white text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer"
                     >
                       {submitting ? (
                         <>

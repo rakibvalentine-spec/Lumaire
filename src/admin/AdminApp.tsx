@@ -22,8 +22,8 @@ function RequireAdmin({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FFF3EA] flex items-center justify-center">
-        <Loader2 className="w-7 h-7 animate-spin text-[#B8610F]" />
+      <div className="min-h-screen bg-[#F5F5F6] flex items-center justify-center">
+        <Loader2 className="w-7 h-7 animate-spin text-[#111111]" />
       </div>
     );
   }

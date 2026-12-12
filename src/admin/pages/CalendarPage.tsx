@@ -45,8 +45,8 @@ export function CalendarPage() {
 
   if (loading) {
     return (
-      <div className="p-12 flex items-center justify-center gap-2 text-sm text-[#6B6B6B]">
-        <Loader2 className="w-5 h-5 animate-spin text-[#B8610F]" />
+      <div className="p-12 flex items-center justify-center gap-2 text-sm text-[#666666]">
+        <Loader2 className="w-5 h-5 animate-spin text-[#111111]" />
         <span>Loading calendar schedule...</span>
       </div>
     );
@@ -55,20 +55,20 @@ export function CalendarPage() {
   return (
     <div className="space-y-5">
       {/* Calendar Controls */}
-      <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-4 shadow-luxury flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white border border-[#E4E4E7] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => shiftRange(-1)}
             aria-label="Previous"
-            className="w-9 h-9 rounded-full border border-[#E3B77A] inline-flex items-center justify-center hover:bg-[#FFF3EA]"
+            className="w-9 h-9 border border-[#E4E4E7] inline-flex items-center justify-center hover:border-[#111111] cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
           </button>
           <button
             type="button"
             onClick={() => setAnchorDate(formatDateISO(new Date()))}
-            className="px-4 py-1.5 rounded-full border border-[#E3B77A] text-xs font-medium text-[#4A2508] hover:bg-[#FFF3EA]"
+            className="px-4 py-2 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] cursor-pointer"
           >
             Today
           </button>
@@ -76,23 +76,23 @@ export function CalendarPage() {
             type="button"
             onClick={() => shiftRange(1)}
             aria-label="Next"
-            className="w-9 h-9 rounded-full border border-[#E3B77A] inline-flex items-center justify-center hover:bg-[#FFF3EA]"
+            className="w-9 h-9 border border-[#E4E4E7] inline-flex items-center justify-center hover:border-[#111111] cursor-pointer"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
           </button>
-          <span className="ml-2 font-display text-lg font-semibold text-[#141414]">
+          <span className="ml-2 font-display text-base sm:text-lg font-bold uppercase text-[#111111]">
             {viewMode === 'day'
               ? formatDateDisplay(anchorDate)
               : `${formatDateDisplay(visibleDays[0])} — ${formatDateDisplay(visibleDays[6])}`}
           </span>
         </div>
 
-        <div className="inline-flex p-1 rounded-full bg-[#F7F6F4] border border-[#E3B77A]/60">
+        <div className="inline-flex border border-[#E4E4E7] bg-[#F5F5F6]">
           <button
             type="button"
             onClick={() => setViewMode('day')}
-            className={`px-4 py-1.5 rounded-full text-xs font-medium ${
-              viewMode === 'day' ? 'bg-[#B8610F] text-white' : 'text-[#4A2508]'
+            className={`px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer ${
+              viewMode === 'day' ? 'bg-[#111111] text-white' : 'text-[#666666] hover:text-[#111111]'
             }`}
           >
             Day View
@@ -100,8 +100,8 @@ export function CalendarPage() {
           <button
             type="button"
             onClick={() => setViewMode('week')}
-            className={`px-4 py-1.5 rounded-full text-xs font-medium ${
-              viewMode === 'week' ? 'bg-[#B8610F] text-white' : 'text-[#4A2508]'
+            className={`px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer ${
+              viewMode === 'week' ? 'bg-[#111111] text-white' : 'text-[#666666] hover:text-[#111111]'
             }`}
           >
             Week View
@@ -110,19 +110,21 @@ export function CalendarPage() {
       </div>
 
       {/* Grid Schedule */}
-      <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 shadow-luxury overflow-x-auto">
+      <div className="bg-white border border-[#E4E4E7] overflow-x-auto">
         <div className="min-w-[720px]">
           <div
-            className="grid border-b border-[#E3B77A]/40 bg-[#F7F6F4]"
+            className="grid border-b border-[#E4E4E7] bg-[#F5F5F6]"
             style={{
               gridTemplateColumns: `80px repeat(${visibleDays.length}, minmax(0, 1fr))`,
             }}
           >
-            <div className="p-3 text-xs font-semibold text-[#6B6B6B]">Time</div>
+            <div className="p-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+              Time
+            </div>
             {visibleDays.map((dayISO) => (
               <div
                 key={dayISO}
-                className="p-3 text-xs font-semibold text-[#141414] border-l border-[#E3B77A]/30"
+                className="p-3 text-xs font-semibold text-[#111111] border-l border-[#E4E4E7]"
               >
                 {formatDateDisplay(dayISO)}
               </div>
@@ -134,12 +136,12 @@ export function CalendarPage() {
             return (
               <div
                 key={hour}
-                className="grid border-b border-[#E3B77A]/20 min-h-[68px]"
+                className="grid border-b border-[#E4E4E7] min-h-[68px]"
                 style={{
                   gridTemplateColumns: `80px repeat(${visibleDays.length}, minmax(0, 1fr))`,
                 }}
               >
-                <div className="p-2.5 text-xs text-[#6B6B6B] tabular-nums">
+                <div className="p-2.5 text-xs text-[#666666] tabular-nums">
                   {formatTimeDisplay(hour)}
                 </div>
                 {visibleDays.map((dayISO) => {
@@ -152,23 +154,23 @@ export function CalendarPage() {
                   return (
                     <div
                       key={`${dayISO}_${hour}`}
-                      className="p-1.5 border-l border-[#E3B77A]/20 space-y-1"
+                      className="p-1.5 border-l border-[#E4E4E7] space-y-1"
                     >
                       {slotBookings.map((bk) => (
                         <div
                           key={bk.id}
-                          className={`rounded-xl p-2 text-xs border ${
+                          className={`p-2 text-xs border ${
                             bk.status === 'confirmed'
                               ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                               : bk.status === 'completed'
-                              ? 'bg-[#F7F6F4] border-[#E3B77A] text-[#4A2508]'
-                              : 'bg-[#FFF3EA] border-[#B8610F]/40 text-[#4A2508]'
+                              ? 'bg-[#F5F5F6] border-[#E4E4E7] text-[#111111]'
+                              : 'bg-[#2B1E16] border-[#2B1E16] text-white'
                           }`}
                         >
                           <div className="font-semibold truncate">
                             {formatTimeDisplay(bk.time)} · {bk.customerName}
                           </div>
-                          <div className="truncate opacity-85">
+                          <div className="truncate opacity-80">
                             {bk.serviceName} ({bk.staffName})
                           </div>
                         </div>

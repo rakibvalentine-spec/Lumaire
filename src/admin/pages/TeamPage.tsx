@@ -121,7 +121,7 @@ export function TeamPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-[#6B6B6B]">
+        <p className="text-sm text-[#666666]">
           Manage specialists, assigned services, and weekly working schedules.
         </p>
         <button
@@ -131,7 +131,7 @@ export function TeamPage() {
             setForm(EMPTY_TEAM);
             setModalOpen(true);
           }}
-          className="px-5 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white text-sm font-medium inline-flex items-center gap-2 shrink-0"
+          className="px-5 py-2.5 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add Team Member</span>
@@ -139,12 +139,12 @@ export function TeamPage() {
       </div>
 
       {loading ? (
-        <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#6B6B6B]">
-          <Loader2 className="w-5 h-5 animate-spin text-[#B8610F]" />
+        <div className="p-10 flex items-center justify-center gap-2 text-sm text-[#666666]">
+          <Loader2 className="w-5 h-5 animate-spin text-[#111111]" />
           <span>Loading team...</span>
         </div>
       ) : team.length === 0 ? (
-        <div className="bg-white rounded-[20px] border border-[#E3B77A]/70 p-10 text-center text-sm text-[#6B6B6B]">
+        <div className="bg-white border border-[#E4E4E7] p-10 text-center text-sm text-[#666666]">
           No team members in Firestore yet.
         </div>
       ) : (
@@ -152,10 +152,10 @@ export function TeamPage() {
           {team.map((member) => (
             <div
               key={member.id}
-              className="bg-white rounded-[20px] border border-[#E3B77A]/70 shadow-luxury overflow-hidden flex flex-col justify-between"
+              className="bg-white border border-[#E4E4E7] overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <div className="aspect-[4/3] overflow-hidden bg-[#F7F6F4]">
+                <div className="aspect-[4/3] overflow-hidden bg-[#F5F5F6]">
                   <SafeImage
                     src={member.photoUrl}
                     alt={member.name}
@@ -163,23 +163,25 @@ export function TeamPage() {
                   />
                 </div>
                 <div className="p-5">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-xs font-medium text-[#B8610F]">{member.role}</span>
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+                      {member.role}
+                    </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                      className={`px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] border ${
                         member.active
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-neutral-200 text-neutral-600'
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : 'bg-[#F5F5F6] text-[#666666] border-[#E4E4E7]'
                       }`}
                     >
                       {member.active ? 'Active' : 'Inactive'}
                     </span>
                   </div>
-                  <h3 className="font-display text-xl font-semibold text-[#141414]">
+                  <h3 className="font-display text-xl font-bold uppercase text-[#111111]">
                     {member.name}
                   </h3>
-                  <p className="text-xs text-[#6B6B6B] mt-1.5 line-clamp-2">{member.bio}</p>
-                  <div className="mt-3 text-xs text-[#4A2508]">
+                  <p className="text-xs text-[#666666] mt-1.5 line-clamp-2">{member.bio}</p>
+                  <div className="mt-3 text-xs text-[#111111]">
                     Working:{' '}
                     {DAYS.filter((d) => member.workingDays.includes(d.idx))
                       .map((d) => d.label)
@@ -187,21 +189,21 @@ export function TeamPage() {
                   </div>
                 </div>
               </div>
-              <div className="px-5 pb-4 pt-2 border-t border-[#E3B77A]/25 flex justify-end gap-2">
+              <div className="px-5 py-3.5 border-t border-[#E4E4E7] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => openEdit(member)}
-                  className="px-3 py-1.5 rounded-lg border border-[#E3B77A]/70 text-xs font-medium text-[#4A2508] hover:bg-[#FFF3EA] inline-flex items-center gap-1"
+                  className="px-3 py-1.5 border border-[#E4E4E7] text-xs font-medium text-[#111111] hover:border-[#111111] inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <Edit3 className="w-3.5 h-3.5" />
+                  <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>Edit</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(member)}
-                  className="px-3 py-1.5 rounded-lg border border-red-200 text-xs font-medium text-red-600 hover:bg-red-50 inline-flex items-center gap-1"
+                  className="px-3 py-1.5 border border-red-200 text-xs font-medium text-red-600 hover:bg-red-50 inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>Remove</span>
                 </button>
               </div>
@@ -212,26 +214,26 @@ export function TeamPage() {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#141414]/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] border border-[#E3B77A] max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-2xl font-semibold text-[#141414]">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white border border-[#E4E4E7] max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="font-display text-2xl font-bold uppercase text-[#111111]">
                 {editingId ? 'Edit Team Member' : 'Add Team Member'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-full hover:bg-[#FFF3EA]"
+                className="p-1.5 border border-[#E4E4E7] hover:border-[#111111] cursor-pointer"
                 aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Full Name *
                   </label>
                   <input
@@ -239,23 +241,25 @@ export function TeamPage() {
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A2508] mb-1">Role *</label>
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                    Role *
+                  </label>
                   <input
                     type="text"
                     required
                     value={form.role}
                     onChange={(e) => setForm({ ...form, role: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                    className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A2508] mb-1">
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Photo URL *
                 </label>
                 <input
@@ -263,23 +267,27 @@ export function TeamPage() {
                   required
                   value={form.photoUrl}
                   onChange={(e) => setForm({ ...form, photoUrl: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                  className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A2508] mb-1">Bio *</label>
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  Bio *
+                </label>
                 <textarea
                   rows={2}
                   required
                   value={form.bio}
                   onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3B77A] bg-[#F7F6F4] text-sm"
+                  className="w-full px-3.5 py-2.5 border border-[#E4E4E7] bg-[#F5F5F6] text-sm"
                 />
               </div>
 
               <div>
-                <div className="text-xs font-semibold text-[#4A2508] mb-1.5">Working Days</div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2">
+                  Working Days
+                </div>
                 <div className="flex flex-wrap gap-1.5">
                   {DAYS.map((d) => {
                     const active = form.workingDays.includes(d.idx);
@@ -288,10 +296,10 @@ export function TeamPage() {
                         key={d.idx}
                         type="button"
                         onClick={() => toggleDay(d.idx)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-medium ${
+                        className={`px-3 py-1.5 text-xs font-medium border cursor-pointer ${
                           active
-                            ? 'bg-[#B8610F] text-white'
-                            : 'bg-[#F7F6F4] text-[#4A2508] border border-[#E3B77A]/60'
+                            ? 'bg-[#111111] border-[#111111] text-white'
+                            : 'bg-[#F5F5F6] text-[#111111] border-[#E4E4E7]'
                         }`}
                       >
                         {d.label}
@@ -302,16 +310,17 @@ export function TeamPage() {
               </div>
 
               <div>
-                <div className="text-xs font-semibold text-[#4A2508] mb-1.5">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2">
                   Services Performed
                 </div>
-                <div className="max-h-36 overflow-y-auto border border-[#E3B77A]/60 rounded-xl p-3 space-y-1.5 bg-[#F7F6F4]">
+                <div className="max-h-36 overflow-y-auto border border-[#E4E4E7] p-3 space-y-1.5 bg-[#F5F5F6]">
                   {services.map((svc) => (
-                    <label key={svc.id} className="flex items-center gap-2 text-xs text-[#141414]">
+                    <label key={svc.id} className="flex items-center gap-2 text-xs text-[#111111]">
                       <input
                         type="checkbox"
                         checked={form.serviceIds.includes(svc.id)}
                         onChange={() => toggleService(svc.id)}
+                        className="accent-[#111111]"
                       />
                       <span>{svc.name}</span>
                     </label>
@@ -319,11 +328,12 @@ export function TeamPage() {
                 </div>
               </div>
 
-              <label className="inline-flex items-center gap-2 text-sm text-[#141414]">
+              <label className="inline-flex items-center gap-2 text-sm text-[#111111]">
                 <input
                   type="checkbox"
                   checked={form.active}
                   onChange={(e) => setForm({ ...form, active: e.target.checked })}
+                  className="accent-[#111111]"
                 />
                 <span>Active on public site</span>
               </label>
@@ -332,14 +342,14 @@ export function TeamPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-full border border-[#E3B77A] text-sm font-medium text-[#4A2508]"
+                  className="px-4 py-2.5 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white text-sm font-medium inline-flex items-center gap-2"
+                  className="px-6 py-2.5 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 cursor-pointer"
                 >
                   {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>Save Member</span>

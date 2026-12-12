@@ -12,9 +12,17 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isAdmin() {
+    function isBootstrappedAdmin() {
       return isSignedIn()
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+        && request.auth.token.email == 'rakib.valentine@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        || isBootstrappedAdmin()
+      );
     }
 
     function incoming() {

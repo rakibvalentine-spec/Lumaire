@@ -25,18 +25,18 @@ export class ErrorBoundary extends React.Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#FFF3EA] flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-white rounded-[24px] border border-[#E3B77A] p-8 text-center shadow-luxury">
-            <h2 className="font-display text-2xl font-semibold text-[#141414] mb-2">
+        <div className="min-h-screen bg-[#F5F5F6] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white border border-[#E4E4E7] p-8 text-center">
+            <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111111] mb-2">
               Something went wrong
             </h2>
-            <p className="text-sm text-[#6B6B6B] mb-6">
+            <p className="text-sm text-[#666666] mb-6">
               We encountered a temporary issue loading this view. Please refresh to try again.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-2.5 rounded-full bg-[#B8610F] text-white text-sm font-medium hover:bg-[#8F4A08] transition-colors"
+              className="px-6 py-2.5 bg-[#111111] text-white text-xs font-medium uppercase tracking-[0.14em] hover:bg-[#2B1E16] transition-colors"
             >
               Reload Page
             </button>

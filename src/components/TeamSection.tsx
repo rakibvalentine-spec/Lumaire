@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { TeamMember } from '../types/studio';
 import { SafeImage } from './BrandMark';
 
@@ -10,73 +10,75 @@ interface TeamSectionProps {
 }
 
 export function TeamSection({ team, loading, onBookWithMember }: TeamSectionProps) {
+  const activeTeam = team.filter((m) => m.active);
+
   return (
-    <section id="team" className="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-      <div className="max-w-[1320px] mx-auto">
-        <div className="max-w-2xl mb-8">
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-semibold leading-[1.1] text-[#141414]">
-            Meet Our Team
-          </h2>
-          <p className="text-base text-[#6B6B6B] mt-2">
-            Warm, licensed specialists dedicated to thoughtful craft and restorative results.
+    <section id="team" className="bg-white py-20 sm:py-28 border-t border-[#E4E4E7]">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#666666]">
+              Our Artisans
+            </p>
+            <h2 className="font-display font-bold uppercase text-[#111111] tracking-[-0.02em] text-3xl sm:text-5xl mt-2">
+              MEET THE TEAM
+            </h2>
+          </div>
+          <p className="text-sm text-[#666666] max-w-md leading-relaxed">
+            Licensed estheticians, editorial hair colorists, and brow artists
+            committed to calm, unhurried care.
           </p>
         </div>
 
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
+            {[1, 2, 3].map((i) => (
               <div
-                key={n}
-                className="h-[420px] rounded-[24px] bg-white/70 border border-[#E3B77A]/40 animate-pulse"
+                key={i}
+                className="aspect-[3/4] bg-[#F5F5F6] border border-[#E4E4E7] animate-pulse"
               />
             ))}
           </div>
-        ) : team.length === 0 ? (
-          <div className="bg-white rounded-[24px] border border-[#E3B77A]/60 p-10 text-center text-[#6B6B6B]">
-            Team profiles will appear here once added.
-          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {team.map((member) => {
-              const firstName = member.name.split(' ')[0];
-              return (
-                <article
-                  key={member.id}
-                  className="bg-white rounded-[24px] border border-[#E3B77A]/70 shadow-luxury overflow-hidden flex flex-col justify-between"
-                >
+            {activeTeam.map((member) => (
+              <article
+                key={member.id}
+                className="group bg-white border border-[#E4E4E7] flex flex-col"
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#F5F5F6]">
+                  <SafeImage
+                    src={member.photoUrl}
+                    alt={`${member.name} — ${member.role}`}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-103"
+                  />
+                </div>
+                <div className="p-6 flex flex-col flex-1 justify-between">
                   <div>
-                    <div className="aspect-[4/4] overflow-hidden bg-[#F7F6F4]">
-                      <SafeImage
-                        src={member.photoUrl}
-                        alt={`${member.name} — ${member.role}`}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    </div>
-                    <div className="p-6 pb-4">
-                      <div className="text-xs font-medium text-[#B8610F] mb-1">
-                        {member.role}
-                      </div>
-                      <h3 className="font-display text-2xl font-semibold text-[#141414]">
-                        {member.name}
-                      </h3>
-                      <p className="text-sm text-[#6B6B6B] mt-2 leading-relaxed">
-                        {member.bio}
-                      </p>
-                    </div>
+                    <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#666666]">
+                      {member.role}
+                    </p>
+                    <h3 className="font-display text-xl font-bold uppercase text-[#111111] mt-1">
+                      {member.name}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[#666666] leading-relaxed mt-3">
+                      {member.bio}
+                    </p>
                   </div>
-                  <div className="px-6 pb-6 pt-2">
+
+                  <div className="mt-6 pt-4 border-t border-[#E4E4E7]">
                     <button
                       type="button"
                       onClick={() => onBookWithMember(member)}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[#4A2508] hover:text-[#B8610F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8610F] rounded"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:underline underline-offset-4 cursor-pointer"
                     >
-                      <span>Book with {firstName}</span>
-                      <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+                      Book with {member.name.split(' ')[0]}
+                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                     </button>
                   </div>
-                </article>
-              );
-            })}
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </div>

@@ -22,34 +22,41 @@ export function ContactSection({ settings }: ContactSectionProps) {
   const instagramHandle = settings.instagram.replace(/^@/, '');
 
   return (
-    <section id="contact" className="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-      <div className="max-w-[1320px] mx-auto">
-        <div className="mb-8">
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-semibold leading-[1.1] text-[#141414]">
-            Visit Our Los Angeles Studio
-          </h2>
-          <p className="text-base text-[#6B6B6B] mt-2">
-            Conveniently located in Silver Lake on Sunset Boulevard with complimentary courtyard
-            parking.
+    <section id="contact" className="bg-white py-20 sm:py-28 border-t border-[#E4E4E7]">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#666666]">
+              Location &amp; Hours
+            </p>
+            <h2 className="font-display font-bold uppercase text-[#111111] tracking-[-0.02em] text-3xl sm:text-5xl mt-2">
+              VISIT OUR STUDIO
+            </h2>
+          </div>
+          <p className="text-sm text-[#666666] max-w-md leading-relaxed">
+            Located in Silver Lake on Sunset Boulevard with complimentary
+            courtyard parking.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Contact & Business Hours */}
-          <div className="lg:col-span-5 bg-white rounded-[24px] border border-[#E3B77A]/70 p-6 sm:p-8 shadow-luxury flex flex-col justify-between gap-6">
-            <div className="space-y-4">
+          <div className="lg:col-span-5 bg-[#F5F5F6] border border-[#E4E4E7] p-6 sm:p-8 flex flex-col justify-between gap-8">
+            <div className="space-y-5">
               <a
                 href={`https://maps.google.com/?q=${mapQuery}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-3.5 group"
+                className="flex items-start gap-4 group"
               >
-                <span className="w-10 h-10 rounded-full bg-[#FFF3EA] border border-[#E3B77A]/70 text-[#B8610F] flex items-center justify-center shrink-0">
-                  <MapPin className="w-4 h-4" strokeWidth={1.75} />
+                <span className="w-10 h-10 bg-white border border-[#E4E4E7] text-[#111111] flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4" strokeWidth={1.5} />
                 </span>
                 <div>
-                  <div className="text-xs font-medium text-[#6B6B6B]">Address</div>
-                  <div className="text-sm sm:text-base font-medium text-[#141414] group-hover:text-[#B8610F] transition-colors">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+                    Address
+                  </div>
+                  <div className="text-sm sm:text-[15px] font-medium text-[#111111] group-hover:underline underline-offset-4 mt-0.5">
                     {settings.address}
                   </div>
                 </div>
@@ -57,26 +64,30 @@ export function ContactSection({ settings }: ContactSectionProps) {
 
               <a
                 href={`tel:${settings.phone.replace(/[^+\d]/g, '')}`}
-                className="flex items-start gap-3.5 group"
+                className="flex items-start gap-4 group"
               >
-                <span className="w-10 h-10 rounded-full bg-[#FFF3EA] border border-[#E3B77A]/70 text-[#B8610F] flex items-center justify-center shrink-0">
-                  <Phone className="w-4 h-4" strokeWidth={1.75} />
+                <span className="w-10 h-10 bg-white border border-[#E4E4E7] text-[#111111] flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4" strokeWidth={1.5} />
                 </span>
                 <div>
-                  <div className="text-xs font-medium text-[#6B6B6B]">Phone</div>
-                  <div className="text-sm sm:text-base font-medium text-[#141414] group-hover:text-[#B8610F] transition-colors tabular-nums">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+                    Phone
+                  </div>
+                  <div className="text-sm sm:text-[15px] font-medium text-[#111111] group-hover:underline underline-offset-4 tabular-nums mt-0.5">
                     {settings.phone}
                   </div>
                 </div>
               </a>
 
-              <a href={`mailto:${settings.email}`} className="flex items-start gap-3.5 group">
-                <span className="w-10 h-10 rounded-full bg-[#FFF3EA] border border-[#E3B77A]/70 text-[#B8610F] flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4" strokeWidth={1.75} />
+              <a href={`mailto:${settings.email}`} className="flex items-start gap-4 group">
+                <span className="w-10 h-10 bg-white border border-[#E4E4E7] text-[#111111] flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4" strokeWidth={1.5} />
                 </span>
                 <div>
-                  <div className="text-xs font-medium text-[#6B6B6B]">Email</div>
-                  <div className="text-sm sm:text-base font-medium text-[#141414] group-hover:text-[#B8610F] transition-colors">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+                    Email
+                  </div>
+                  <div className="text-sm sm:text-[15px] font-medium text-[#111111] group-hover:underline underline-offset-4 mt-0.5">
                     {settings.email}
                   </div>
                 </div>
@@ -86,32 +97,34 @@ export function ContactSection({ settings }: ContactSectionProps) {
                 href={`https://instagram.com/${instagramHandle}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-3.5 group"
+                className="flex items-start gap-4 group"
               >
-                <span className="w-10 h-10 rounded-full bg-[#FFF3EA] border border-[#E3B77A]/70 text-[#B8610F] flex items-center justify-center shrink-0">
-                  <Instagram className="w-4 h-4" strokeWidth={1.75} />
+                <span className="w-10 h-10 bg-white border border-[#E4E4E7] text-[#111111] flex items-center justify-center shrink-0">
+                  <Instagram className="w-4 h-4" strokeWidth={1.5} />
                 </span>
                 <div>
-                  <div className="text-xs font-medium text-[#6B6B6B]">Instagram</div>
-                  <div className="text-sm sm:text-base font-medium text-[#141414] group-hover:text-[#B8610F] transition-colors">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+                    Instagram
+                  </div>
+                  <div className="text-sm sm:text-[15px] font-medium text-[#111111] group-hover:underline underline-offset-4 mt-0.5">
                     {settings.instagram}
                   </div>
                 </div>
               </a>
             </div>
 
-            <div className="pt-5 border-t border-[#E3B77A]/35">
-              <div className="flex items-center gap-2 text-sm font-semibold text-[#4A2508] mb-3">
-                <Clock className="w-4 h-4 text-[#B8610F]" strokeWidth={1.75} />
+            <div className="pt-6 border-t border-[#E4E4E7]">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111] mb-4">
+                <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>Business Hours</span>
               </div>
-              <dl className="space-y-1.5 text-xs sm:text-sm">
+              <dl className="space-y-2 text-xs sm:text-sm">
                 {ORDERED_DAYS.map(({ key, label }) => {
                   const sched = settings.hours[key];
                   return (
                     <div key={key} className="flex items-center justify-between gap-4">
-                      <dt className="text-[#6B6B6B]">{label}</dt>
-                      <dd className="font-medium text-[#141414] tabular-nums">
+                      <dt className="text-[#666666]">{label}</dt>
+                      <dd className="font-medium text-[#111111] tabular-nums">
                         {sched?.closed
                           ? 'Closed'
                           : `${formatTimeDisplay(sched?.open || '09:00')} – ${formatTimeDisplay(
@@ -126,11 +139,11 @@ export function ContactSection({ settings }: ContactSectionProps) {
           </div>
 
           {/* Embedded Google Map */}
-          <div className="lg:col-span-7 rounded-[24px] overflow-hidden border border-[#E3B77A]/70 shadow-luxury min-h-[340px] bg-[#F7F6F4]">
+          <div className="lg:col-span-7 overflow-hidden border border-[#E4E4E7] min-h-[380px] bg-[#F5F5F6]">
             <iframe
               title="Lumière Beauty Studio Location Map"
               src={`https://maps.google.com/maps?q=${mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-              className="w-full h-full min-h-[380px] border-0"
+              className="w-full h-full min-h-[380px] border-0 grayscale-[35%] contrast-[1.02]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

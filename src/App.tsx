@@ -19,12 +19,12 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
-import { GallerySection } from './components/GallerySection';
-import { TeamSection } from './components/TeamSection';
 import { ReviewsSection } from './components/ReviewsSection';
+import { StorySection } from './components/StorySection';
 import { BookingSection } from './components/BookingSection';
+import { TeamSection } from './components/TeamSection';
+import { GallerySection } from './components/GallerySection';
 import { ContactSection } from './components/ContactSection';
-import { CtaBanner } from './components/CtaBanner';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -82,7 +82,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-[#FFF3EA] text-[#141414]">
+      <div className="min-h-screen bg-white text-[#111111]">
         <Navbar onBookClick={() => scrollToSection('booking')} />
 
         <main>
@@ -92,7 +92,7 @@ export default function App() {
             onExploreServices={() => scrollToSection('services')}
           />
 
-          <AboutSection onBookClick={() => scrollToSection('booking')} />
+          <AboutSection onReadStory={() => scrollToSection('story')} />
 
           <ServicesSection
             services={services}
@@ -100,15 +100,12 @@ export default function App() {
             onSelectService={handleSelectService}
           />
 
-          <GallerySection items={gallery} loading={loading} />
-
-          <TeamSection
-            team={team}
-            loading={loading}
-            onBookWithMember={handleBookWithMember}
-          />
-
           <ReviewsSection reviews={reviews} loading={loading} />
+
+          <StorySection
+            teamCount={team.filter((t) => t.active).length}
+            onMeetTeam={() => scrollToSection('team')}
+          />
 
           <BookingSection
             services={services}
@@ -118,9 +115,15 @@ export default function App() {
             preselectedStaffId={preselectedStaffId}
           />
 
-          <ContactSection settings={settings} />
+          <TeamSection
+            team={team}
+            loading={loading}
+            onBookWithMember={handleBookWithMember}
+          />
 
-          <CtaBanner onBookClick={() => scrollToSection('booking')} />
+          <GallerySection items={gallery} loading={loading} />
+
+          <ContactSection settings={settings} />
         </main>
 
         <Footer settings={settings} />

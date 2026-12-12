@@ -1,112 +1,195 @@
-import React, { useRef } from 'react';
-import { ArrowLeft, ArrowRight, Quote, Star } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { Review } from '../types/studio';
+import { STUDIO_IMAGES } from '../data/seedData';
+import { InlineBracket, SafeImage } from './BrandMark';
 
 interface ReviewsSectionProps {
   reviews: Review[];
   loading: boolean;
 }
 
-export function ReviewsSection({ reviews, loading }: ReviewsSectionProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
+function getReviewThumbnails(serviceName: string, index: number): [string, string] {
+  const lower = serviceName.toLowerCase();
+  if (lower.includes('hair') || lower.includes('balayage') || lower.includes('blowout')) {
+    return [STUDIO_IMAGES.hair, STUDIO_IMAGES.hero];
+  }
+  if (lower.includes('lash') || lower.includes('brow')) {
+    return [STUDIO_IMAGES.brows, STUDIO_IMAGES.resultsGlow];
+  }
+  if (lower.includes('nail') || lower.includes('manicure') || lower.includes('pedicure')) {
+    return [STUDIO_IMAGES.nails, STUDIO_IMAGES.body];
+  }
+  return index % 2 === 0
+    ? [STUDIO_IMAGES.resultsGlow, STUDIO_IMAGES.facial]
+    : [STUDIO_IMAGES.facial, STUDIO_IMAGES.resultsGlow];
+}
 
-  const scrollBy = (dir: 'prev' | 'next') => {
-    if (!scrollRef.current) return;
-    scrollRef.current.scrollBy({
-      left: dir === 'next' ? 380 : -380,
-      behavior: 'smooth',
-    });
-  };
+export function ReviewsSection({ reviews, loading }: ReviewsSectionProps) {
+  const approved = useMemo(() => reviews.filter((r) => r.approved), [reviews]);
+  const [page, setPage] = useState(0);
+
+  const pageSize = 2;
+  const totalPages = Math.max(1, Math.ceil(approved.length / pageSize));
+  const safePage = Math.min(page, totalPages - 1);
+  const displayed = approved.slice(safePage * pageSize, safePage * pageSize + pageSize);
+
+  const avgRating = useMemo(() => {
+    if (approved.length === 0) return '4.9';
+    const sum = approved.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
+    return (sum / approved.length).toFixed(1);
+  }, [approved]);
 
   return (
-    <section id="reviews" className="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-      <div className="max-w-[1320px] mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-semibold leading-[1.1] text-[#141414]">
-              Customer Reviews
-            </h2>
-            <p className="text-base text-[#6B6B6B] mt-2">
-              Real words from guests who made Lumière part of their wellness ritual.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => scrollBy('prev')}
-              aria-label="Previous reviews"
-              className="w-11 h-11 rounded-full border border-[#B8610F] text-[#B8610F] bg-white hover:bg-[#FFF3EA] inline-flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8610F]"
-            >
-              <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollBy('next')}
-              aria-label="Next reviews"
-              className="w-11 h-11 rounded-full bg-[#B8610F] hover:bg-[#8F4A08] text-white inline-flex items-center justify-center transition-colors shadow-luxury focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A2508]"
-            >
-              <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
-            </button>
-          </div>
+    <section id="reviews" className="bg-white py-20 sm:py-28">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        {/* Monumental Bracketed Editorial Headline */}
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="font-display font-bold uppercase text-[#111111] tracking-[-0.025em] leading-[1.06] text-[clamp(1.85rem,5vw,3.9rem)]">
+            <span className="block">
+              REAL
+              <InlineBracket lines={[avgRating, 'AVERAGE', 'RATING']} />
+              RESULTS
+            </span>
+            <span className="block">NO FILTERS NO RETOUCHING</span>
+            <span className="block">
+              JUST
+              <InlineBracket lines={['1600+', 'REVIEWS']} />
+              REAL PEOPLE
+            </span>
+          </h2>
         </div>
 
+        {/* 2-Column Editorial Review Cards */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[1, 2].map((i) => (
               <div
-                key={n}
-                className="h-[220px] rounded-[24px] bg-white/70 border border-[#E3B77A]/40 animate-pulse"
+                key={i}
+                className="h-80 border border-[#E4E4E7] bg-[#F5F5F6] animate-pulse"
               />
             ))}
           </div>
-        ) : reviews.length === 0 ? (
-          <div className="bg-white rounded-[24px] border border-[#E3B77A]/60 p-10 text-center text-[#6B6B6B]">
-            Verified client reviews will appear here soon.
+        ) : approved.length === 0 ? (
+          <div className="border border-[#E4E4E7] p-12 text-center text-sm text-[#666666]">
+            Client testimonials will appear here once approved.
           </div>
         ) : (
-          <div
-            ref={scrollRef}
-            className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-3 scroll-smooth"
-          >
-            {reviews.map((review) => (
-              <article
-                key={review.id}
-                className="snap-start shrink-0 w-[300px] sm:w-[370px] bg-white rounded-[24px] border border-[#E3B77A]/70 p-6 shadow-luxury flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div
-                      className="flex items-center gap-1"
-                      aria-label={`Rated ${review.rating} out of 5 stars`}
-                    >
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-4 h-4 ${
-                            i < review.rating
-                              ? 'text-[#B8610F] fill-[#B8610F]'
-                              : 'text-[#E3B77A]/40'
-                          }`}
-                        />
-                      ))}
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {displayed.map((review, idx) => {
+                const [thumbA, thumbB] = getReviewThumbnails(
+                  review.serviceName,
+                  safePage * pageSize + idx
+                );
+                const numericScore = Number(review.rating || 5).toFixed(1);
+
+                return (
+                  <article
+                    key={review.id}
+                    className="bg-white border border-[#E4E4E7] p-6 sm:p-8 flex flex-col justify-between min-h-[340px]"
+                  >
+                    <div>
+                      {/* Rating Row */}
+                      <div className="flex items-center gap-2 mb-5">
+                        <div className="flex items-center gap-0.5" aria-label={`${numericScore} out of 5 stars`}>
+                          {Array.from({ length: 5 }).map((_, starIdx) => (
+                            <Star
+                              key={starIdx}
+                              className={`w-3.5 h-3.5 ${
+                                starIdx < Math.round(review.rating)
+                                  ? 'fill-[#111111] text-[#111111]'
+                                  : 'text-[#D4D4D8]'
+                              }`}
+                              strokeWidth={1.5}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xs font-semibold text-[#111111] tabular-nums">
+                          {numericScore}
+                        </span>
+                      </div>
+
+                      {/* Review Text */}
+                      <p className="text-sm sm:text-[15px] leading-relaxed text-[#444444]">
+                        {review.comment}
+                      </p>
+
+                      {/* Paired Unretouched Results Thumbnails */}
+                      <div className="mt-6 flex items-center gap-2">
+                        <div className="w-20 h-20 overflow-hidden bg-[#F5F5F6] border border-[#E4E4E7]">
+                          <SafeImage
+                            src={thumbA}
+                            alt={`${review.serviceName} result before and glow`}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-20 h-20 overflow-hidden bg-[#F5F5F6] border border-[#E4E4E7]">
+                          <SafeImage
+                            src={thumbB}
+                            alt={`${review.serviceName} real client finish`}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
                     </div>
-                    <Quote className="w-5 h-5 text-[#E3B77A]" strokeWidth={1.5} />
-                  </div>
-                  <p className="text-sm sm:text-[15px] text-[#141414] leading-relaxed">
-                    “{review.comment}”
-                  </p>
+
+                    {/* Client Meta */}
+                    <div className="mt-6 pt-4 border-t border-[#E4E4E7]">
+                      <p className="text-sm font-semibold text-[#111111]">
+                        {review.clientName}
+                      </p>
+                      <p className="text-xs text-[#666666] mt-0.5">
+                        {review.serviceName}
+                        {review.dateLabel ? ` · ${review.dateLabel}` : ''}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Minimal Pagination Dots & Arrow Controls */}
+            {totalPages > 1 && (
+              <div className="mt-8 flex items-center justify-between">
+                <div className="flex items-center gap-2" role="tablist" aria-label="Review pages">
+                  {Array.from({ length: totalPages }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setPage(idx)}
+                      aria-label={`Show review page ${idx + 1}`}
+                      aria-selected={safePage === idx}
+                      className={`h-1.5 transition-all cursor-pointer ${
+                        safePage === idx
+                          ? 'w-6 bg-[#111111]'
+                          : 'w-1.5 bg-[#D4D4D8] hover:bg-[#999999]'
+                      }`}
+                    />
+                  ))}
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#E3B77A]/25 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[#4A2508]">{review.clientName}</span>
-                  <span className="text-[#6B6B6B]">
-                    {review.serviceName} · {review.dateLabel}
-                  </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setPage((p) => (p - 1 + totalPages) % totalPages)}
+                    className="w-10 h-10 border border-[#E4E4E7] hover:border-[#111111] flex items-center justify-center text-[#111111] transition-colors cursor-pointer"
+                    aria-label="Previous reviews"
+                  >
+                    <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPage((p) => (p + 1) % totalPages)}
+                    className="w-10 h-10 bg-[#111111] hover:bg-[#2B1E16] text-white flex items-center justify-center transition-colors cursor-pointer"
+                    aria-label="Next reviews"
+                  >
+                    <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+                  </button>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>
