@@ -68,7 +68,7 @@ export function CalendarPage() {
           <button
             type="button"
             onClick={() => setAnchorDate(formatDateISO(new Date()))}
-            className="px-4 py-2 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] cursor-pointer"
+            className="px-4 py-2 border border-[#E4E4E7] text-sm font-medium uppercase tracking-[0.14em] text-[#111111] hover:border-[#111111] cursor-pointer"
           >
             Today
           </button>
@@ -76,11 +76,11 @@ export function CalendarPage() {
             type="button"
             onClick={() => shiftRange(1)}
             aria-label="Next"
-            className="w-9 h-9 border border-[#E4E4E7] inline-flex items-center justify-center hover:border-[#111111] cursor-pointer"
+            className="w-10 h-10 border border-[#E4E4E7] inline-flex items-center justify-center hover:border-[#111111] cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
           </button>
-          <span className="ml-2 font-display text-base sm:text-lg font-bold uppercase text-[#111111]">
+          <span className="ml-2 font-display text-lg sm:text-xl font-bold uppercase text-[#111111]">
             {viewMode === 'day'
               ? formatDateDisplay(anchorDate)
               : `${formatDateDisplay(visibleDays[0])} — ${formatDateDisplay(visibleDays[6])}`}
@@ -91,8 +91,8 @@ export function CalendarPage() {
           <button
             type="button"
             onClick={() => setViewMode('day')}
-            className={`px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer ${
-              viewMode === 'day' ? 'bg-[#111111] text-white' : 'text-[#666666] hover:text-[#111111]'
+            className={`px-4 py-2 text-sm font-medium uppercase tracking-[0.14em] cursor-pointer ${
+              viewMode === 'day' ? 'bg-[#111111] text-white' : 'text-[#525252] hover:text-[#111111]'
             }`}
           >
             Day View
@@ -100,8 +100,8 @@ export function CalendarPage() {
           <button
             type="button"
             onClick={() => setViewMode('week')}
-            className={`px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer ${
-              viewMode === 'week' ? 'bg-[#111111] text-white' : 'text-[#666666] hover:text-[#111111]'
+            className={`px-4 py-2 text-sm font-medium uppercase tracking-[0.14em] cursor-pointer ${
+              viewMode === 'week' ? 'bg-[#111111] text-white' : 'text-[#525252] hover:text-[#111111]'
             }`}
           >
             Week View
@@ -115,16 +115,16 @@ export function CalendarPage() {
           <div
             className="grid border-b border-[#E4E4E7] bg-[#F5F5F6]"
             style={{
-              gridTemplateColumns: `80px repeat(${visibleDays.length}, minmax(0, 1fr))`,
+              gridTemplateColumns: `88px repeat(${visibleDays.length}, minmax(0, 1fr))`,
             }}
           >
-            <div className="p-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+            <div className="p-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#525252]">
               Time
             </div>
             {visibleDays.map((dayISO) => (
               <div
                 key={dayISO}
-                className="p-3 text-xs font-semibold text-[#111111] border-l border-[#E4E4E7]"
+                className="p-3 text-sm font-semibold text-[#111111] border-l border-[#E4E4E7]"
               >
                 {formatDateDisplay(dayISO)}
               </div>
@@ -136,12 +136,12 @@ export function CalendarPage() {
             return (
               <div
                 key={hour}
-                className="grid border-b border-[#E4E4E7] min-h-[68px]"
+                className="grid border-b border-[#E4E4E7] min-h-[72px]"
                 style={{
-                  gridTemplateColumns: `80px repeat(${visibleDays.length}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `88px repeat(${visibleDays.length}, minmax(0, 1fr))`,
                 }}
               >
-                <div className="p-2.5 text-xs text-[#666666] tabular-nums">
+                <div className="p-2.5 text-sm text-[#525252] tabular-nums">
                   {formatTimeDisplay(hour)}
                 </div>
                 {visibleDays.map((dayISO) => {

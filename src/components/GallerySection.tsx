@@ -40,14 +40,14 @@ export function GallerySection({ items, loading }: GallerySectionProps) {
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#666666]">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#525252]">
               Inside the Studio
             </p>
             <h2 className="font-display font-bold uppercase text-[#111111] tracking-[-0.02em] text-3xl sm:text-5xl mt-2">
               STUDIO GALLERY
             </h2>
           </div>
-          <p className="text-sm text-[#666666] max-w-md leading-relaxed">
+          <p className="text-base text-[#4A4A4A] max-w-md leading-relaxed">
             Natural light, architectural stillness, and unretouched results from
             our Los Angeles treatment suites.
           </p>
@@ -81,11 +81,11 @@ export function GallerySection({ items, loading }: GallerySectionProps) {
                     alt={item.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-white/75">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                    <p className="text-xs font-medium uppercase tracking-[0.16em] text-white/85">
                       {item.category}
                     </p>
-                    <p className="font-display text-sm font-semibold uppercase text-white mt-0.5">
+                    <p className="font-display text-base font-semibold uppercase text-white mt-0.5">
                       {item.title}
                     </p>
                   </div>
@@ -151,10 +151,10 @@ export function GallerySection({ items, loading }: GallerySectionProps) {
               className="max-h-[76vh] w-auto object-contain border border-white/15"
             />
             <div className="mt-4 text-center">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-white/65">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/80">
                 {activeItem.category} · {lightboxIndex + 1} / {items.length}
               </p>
-              <p className="font-display text-lg uppercase text-white mt-1">
+              <p className="font-display text-xl uppercase text-white mt-1">
                 {activeItem.title}
               </p>
             </div>

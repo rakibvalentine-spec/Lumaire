@@ -30,13 +30,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
             <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111111] mb-2">
               Something went wrong
             </h2>
-            <p className="text-sm text-[#666666] mb-6">
+            <p className="text-base text-[#525252] mb-6 leading-relaxed">
               We encountered a temporary issue loading this view. Please refresh to try again.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-2.5 bg-[#111111] text-white text-xs font-medium uppercase tracking-[0.14em] hover:bg-[#2B1E16] transition-colors"
+              className="px-6 py-3 bg-[#111111] text-white text-sm font-medium uppercase tracking-[0.12em] hover:bg-[#2B1E16] transition-colors cursor-pointer"
             >
               Reload Page
             </button>

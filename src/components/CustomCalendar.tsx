@@ -108,7 +108,7 @@ export function CustomCalendar({
         {WEEKDAYS.map((day) => (
           <div
             key={day}
-            className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] py-1"
+            className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252] py-1.5"
           >
             {day}
           </div>
@@ -134,7 +134,7 @@ export function CustomCalendar({
               onClick={() => onSelectDate(cell.dateISO)}
               aria-label={`Select ${cell.dateISO}`}
               aria-pressed={isSelected}
-              className={`relative min-h-[44px] text-sm font-medium tabular-nums flex flex-col items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#111111] ${
+              className={`relative min-h-[46px] text-base font-medium tabular-nums flex flex-col items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#111111] ${
                 isSelected
                   ? 'bg-[#111111] text-white'
                   : disabled
@@ -157,7 +157,7 @@ export function CustomCalendar({
       </div>
 
       {/* Legend */}
-      <div className="mt-5 pt-4 border-t border-[#E4E4E7] flex flex-wrap items-center gap-5 text-[11px] uppercase tracking-[0.12em] text-[#666666]">
+      <div className="mt-5 pt-4 border-t border-[#E4E4E7] flex flex-wrap items-center gap-5 text-xs font-medium uppercase tracking-[0.1em] text-[#525252]">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-3 h-3 bg-[#111111]" aria-hidden="true" />
           Selected

@@ -78,7 +78,7 @@ export function SettingsPage() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Studio Name
             </label>
             <input
@@ -90,7 +90,7 @@ export function SettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Tagline
             </label>
             <input
@@ -101,7 +101,7 @@ export function SettingsPage() {
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Address
             </label>
             <input
@@ -113,7 +113,7 @@ export function SettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Phone
             </label>
             <input
@@ -125,7 +125,7 @@ export function SettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Email
             </label>
             <input
@@ -137,7 +137,7 @@ export function SettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Instagram
             </label>
             <input
@@ -148,7 +148,7 @@ export function SettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Website
             </label>
             <input
@@ -187,7 +187,7 @@ export function SettingsPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Badge Text
             </label>
             <input
@@ -198,7 +198,7 @@ export function SettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Promo Title
             </label>
             <input
@@ -209,7 +209,7 @@ export function SettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Promo Subtitle
             </label>
             <input
@@ -230,7 +230,7 @@ export function SettingsPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Slot Grid Interval (minutes)
             </label>
             <select
@@ -246,7 +246,7 @@ export function SettingsPage() {
             </select>
           </div>
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Minimum Advance Notice (hours)
             </label>
             <input
@@ -329,7 +329,7 @@ export function SettingsPage() {
 
         {/* Blocked Dates / Holidays */}
         <div className="pt-4 border-t border-[#E4E4E7]">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#111111] mb-2.5">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#111111] mb-2.5">
             Blocked Dates &amp; Studio Holidays
           </div>
           <div className="flex flex-wrap items-center gap-2 mb-3">

@@ -48,19 +48,19 @@ export function Footer({ settings }: FooterProps) {
           {/* Brand & Newsletter */}
           <div className="md:col-span-5 space-y-5">
             <BrandLogo variant="light" />
-            <p className="text-sm text-white/70 max-w-sm leading-relaxed">
+            <p className="text-base text-white/80 max-w-sm leading-relaxed">
               A calm, sunlit beauty sanctuary in Los Angeles dedicated to
               bare-skin radiance, effortless hair, and mindful self-care.
             </p>
 
-            <form onSubmit={handleSubscribe} className="max-w-sm pt-1">
+            <form onSubmit={handleSubscribe} className="max-w-md pt-1">
               <label
                 htmlFor="footer-newsletter"
-                className="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/60 mb-2"
+                className="block text-xs font-semibold uppercase tracking-[0.16em] text-white/75 mb-2.5"
               >
                 Studio Journal &amp; Seasonal Offers
               </label>
-              <div className="flex items-stretch border border-white/25 bg-white/5 focus-within:border-white/70">
+              <div className="flex items-stretch border border-white/30 bg-white/5 focus-within:border-white/80">
                 <input
                   id="footer-newsletter"
                   type="email"
@@ -68,24 +68,24 @@ export function Footer({ settings }: FooterProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="flex-1 min-w-0 bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-none"
+                  className="flex-1 min-w-0 bg-transparent px-4 py-3 text-base text-white placeholder:text-white/55 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 bg-white text-[#111111] hover:bg-white/90 disabled:opacity-60 text-xs font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-3 bg-white text-[#111111] hover:bg-white/90 disabled:opacity-60 text-sm font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
+                  {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   <span>Subscribe</span>
                 </button>
               </div>
               {statusMsg && (
                 <p
-                  className={`mt-2.5 text-xs flex items-center gap-1.5 ${
+                  className={`mt-2.5 text-sm flex items-center gap-1.5 ${
                     statusMsg.type === 'ok' ? 'text-emerald-300' : 'text-red-300'
                   }`}
                 >
-                  {statusMsg.type === 'ok' && <Check className="w-3.5 h-3.5" />}
+                  {statusMsg.type === 'ok' && <Check className="w-4 h-4" />}
                   <span>{statusMsg.text}</span>
                 </p>
               )}
@@ -94,10 +94,10 @@ export function Footer({ settings }: FooterProps) {
 
           {/* Link Columns */}
           <div className="md:col-span-2">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75 mb-4">
               Services
             </h3>
-            <ul className="space-y-2.5 text-sm text-white/80">
+            <ul className="space-y-3 text-base text-white/85">
               <li>
                 <a href="#services" className="hover:text-white transition-colors">
                   Facial &amp; Skincare
@@ -122,10 +122,10 @@ export function Footer({ settings }: FooterProps) {
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75 mb-4">
               Studio
             </h3>
-            <ul className="space-y-2.5 text-sm text-white/80">
+            <ul className="space-y-3 text-base text-white/85">
               <li>
                 <a href="#about" className="hover:text-white transition-colors">
                   About Us
@@ -159,43 +159,43 @@ export function Footer({ settings }: FooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-4">
+          <div className="md:col-span-3 space-y-3.5">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75 mb-4">
               Contact
             </h3>
             <a
               href={`tel:${settings.phone.replace(/[^+\d]/g, '')}`}
-              className="flex items-center gap-2.5 text-sm text-white/80 hover:text-white transition-colors"
+              className="flex items-center gap-2.5 text-base text-white/85 hover:text-white transition-colors"
             >
-              <Phone className="w-4 h-4 text-white/60 shrink-0" strokeWidth={1.5} />
+              <Phone className="w-4 h-4 text-white/70 shrink-0" strokeWidth={1.5} />
               <span className="tabular-nums">{settings.phone}</span>
             </a>
             <a
               href={`mailto:${settings.email}`}
-              className="flex items-center gap-2.5 text-sm text-white/80 hover:text-white transition-colors"
+              className="flex items-center gap-2.5 text-base text-white/85 hover:text-white transition-colors"
             >
-              <Mail className="w-4 h-4 text-white/60 shrink-0" strokeWidth={1.5} />
+              <Mail className="w-4 h-4 text-white/70 shrink-0" strokeWidth={1.5} />
               <span className="truncate">{settings.email}</span>
             </a>
-            <div className="flex items-start gap-2.5 text-sm text-white/75">
-              <MapPin className="w-4 h-4 text-white/60 shrink-0 mt-0.5" strokeWidth={1.5} />
+            <div className="flex items-start gap-2.5 text-base text-white/80">
+              <MapPin className="w-4 h-4 text-white/70 shrink-0 mt-1" strokeWidth={1.5} />
               <span>{settings.address}</span>
             </div>
 
-            <div className="pt-3 flex items-center gap-2.5">
+            <div className="pt-3 flex items-center gap-3">
               <a
                 href={`https://instagram.com/${instagramHandle}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 border border-white/25 text-white/85 hover:bg-white hover:text-[#111111] hover:border-white inline-flex items-center justify-center transition-colors"
+                className="w-10 h-10 border border-white/30 text-white/90 hover:bg-white hover:text-[#111111] hover:border-white inline-flex items-center justify-center transition-colors"
               >
                 <Instagram className="w-4 h-4" strokeWidth={1.5} />
               </a>
               <a
                 href={`mailto:${settings.email}`}
                 aria-label="Email Lumière Beauty Studio"
-                className="w-9 h-9 border border-white/25 text-white/85 hover:bg-white hover:text-[#111111] hover:border-white inline-flex items-center justify-center transition-colors"
+                className="w-10 h-10 border border-white/30 text-white/90 hover:bg-white hover:text-[#111111] hover:border-white inline-flex items-center justify-center transition-colors"
               >
                 <Mail className="w-4 h-4" strokeWidth={1.5} />
               </a>
@@ -203,7 +203,7 @@ export function Footer({ settings }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/70">
           <span>
             © {new Date().getFullYear()} {settings.studioName}. All rights reserved.
           </span>

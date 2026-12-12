@@ -120,16 +120,16 @@ export function ServicesSection({
                   className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
                   aria-hidden="true"
                 />
-                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
+                <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
                   <div>
-                    <p className="font-display text-sm sm:text-base font-bold uppercase tracking-[0.04em] text-white">
+                    <p className="font-display text-lg sm:text-xl font-bold uppercase tracking-[0.04em] text-white">
                       {pillar.label}
                     </p>
-                    <p className="text-[11px] text-white/80 mt-0.5 tabular-nums">
+                    <p className="text-sm text-white/90 mt-0.5 tabular-nums">
                       {count} {count === 1 ? 'service' : 'services'}
                     </p>
                   </div>
-                  <CornerEmblem className="w-6 h-6 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+                  <CornerEmblem className="w-7 h-7 shrink-0 transition-transform duration-300 group-hover:scale-105" />
                 </div>
               </motion.button>
             );
@@ -137,11 +137,11 @@ export function ServicesSection({
         </div>
 
         {/* Centered Underlined View All */}
-        <div className="text-center mt-8 sm:mt-10">
+        <div className="text-center mt-9 sm:mt-11">
           <button
             type="button"
             onClick={handleViewAll}
-            className="editorial-link text-sm sm:text-[15px] font-medium text-[#111111] cursor-pointer"
+            className="editorial-link text-base sm:text-lg font-medium text-[#111111] cursor-pointer"
           >
             View All
           </button>
@@ -160,10 +160,10 @@ export function ServicesSection({
                       key={cat}
                       type="button"
                       onClick={() => setActiveFilter(cat)}
-                      className={`text-xs uppercase tracking-[0.14em] whitespace-nowrap pb-2 border-b-2 transition-colors cursor-pointer ${
+                      className={`text-sm uppercase tracking-[0.12em] whitespace-nowrap pb-2.5 border-b-2 transition-colors cursor-pointer ${
                         active
                           ? 'border-[#111111] text-[#111111] font-semibold'
-                          : 'border-transparent text-[#666666] hover:text-[#111111]'
+                          : 'border-transparent text-[#525252] hover:text-[#111111]'
                       }`}
                     >
                       {cat}
@@ -171,7 +171,7 @@ export function ServicesSection({
                   );
                 })}
               </div>
-              <span className="text-xs text-[#666666] tabular-nums">
+              <span className="text-sm text-[#525252] tabular-nums">
                 {visibleServices.length}{' '}
                 {visibleServices.length === 1 ? 'treatment' : 'treatments'}
               </span>
@@ -182,12 +182,12 @@ export function ServicesSection({
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
                     key={i}
-                    className="h-44 bg-white border border-[#E4E4E7] animate-pulse"
+                    className="h-48 bg-white border border-[#E4E4E7] animate-pulse"
                   />
                 ))}
               </div>
             ) : visibleServices.length === 0 ? (
-              <div className="bg-white border border-[#E4E4E7] p-10 text-center text-sm text-[#666666]">
+              <div className="bg-white border border-[#E4E4E7] p-10 text-center text-base text-[#525252]">
                 No treatments currently available in this category.
               </div>
             ) : (
@@ -197,39 +197,39 @@ export function ServicesSection({
                     key={service.id}
                     className="group bg-white border border-[#E4E4E7] hover:border-[#111111]/40 transition-colors flex flex-col justify-between"
                   >
-                    <div className="p-5 sm:p-6 flex flex-col flex-1">
+                    <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-start justify-between gap-4">
                         <div className="min-w-0">
-                          <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#666666]">
+                          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#525252]">
                             {service.category}
                           </p>
-                          <h3 className="font-display text-lg font-bold uppercase tracking-tight text-[#111111] mt-1">
+                          <h3 className="font-display text-xl font-bold uppercase tracking-tight text-[#111111] mt-1">
                             {service.name}
                           </h3>
                         </div>
-                        <span className="font-display text-xl font-bold text-[#111111] tabular-nums shrink-0">
+                        <span className="font-display text-2xl font-bold text-[#111111] tabular-nums shrink-0">
                           ${service.price}
                           {service.priceSuffix}
                         </span>
                       </div>
 
-                      <p className="text-xs sm:text-[13px] text-[#666666] leading-relaxed mt-3 line-clamp-2 flex-1">
+                      <p className="text-sm sm:text-[15px] text-[#4A4A4A] leading-relaxed mt-3 line-clamp-2 flex-1">
                         {service.description}
                       </p>
 
                       <div className="mt-5 pt-4 border-t border-[#E4E4E7] flex items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-[#666666] tabular-nums">
-                          <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        <span className="inline-flex items-center gap-1.5 text-sm text-[#525252] tabular-nums">
+                          <Clock className="w-4 h-4" strokeWidth={1.5} />
                           {service.durationMinutes} min
                         </span>
 
                         <button
                           type="button"
                           onClick={() => onSelectService(service)}
-                          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:text-[#2B1E16] group-hover:underline underline-offset-4 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.12em] text-[#111111] hover:text-[#2B1E16] group-hover:underline underline-offset-4 cursor-pointer"
                         >
                           Book
-                          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                          <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
                         </button>
                       </div>
                     </div>

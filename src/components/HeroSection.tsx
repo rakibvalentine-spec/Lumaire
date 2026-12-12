@@ -47,23 +47,23 @@ export function HeroSection({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: 'easeOut' }}
-            className="max-w-sm"
+            className="max-w-md"
           >
-            <p className="text-sm sm:text-[15px] text-white/95 font-normal leading-relaxed drop-shadow-sm">
+            <p className="text-base sm:text-lg text-white font-normal leading-relaxed drop-shadow-sm">
               {settings.tagline || 'Your glow begins here. Welcome to Lumière.'}
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-6">
+            <div className="mt-4 flex flex-wrap items-center gap-7">
               <button
                 type="button"
                 onClick={onBookClick}
-                className="text-base sm:text-lg font-medium text-white border-b border-white/85 pb-0.5 hover:text-white/80 hover:border-white transition-colors cursor-pointer"
+                className="text-lg sm:text-xl font-medium text-white border-b-2 border-white/90 pb-0.5 hover:text-white/85 hover:border-white transition-colors cursor-pointer"
               >
                 Book an Appointment
               </button>
               <button
                 type="button"
                 onClick={onExploreServices}
-                className="text-xs uppercase tracking-[0.16em] text-white/80 hover:text-white transition-colors cursor-pointer"
+                className="text-sm font-medium uppercase tracking-[0.14em] text-white/90 hover:text-white transition-colors cursor-pointer"
               >
                 Explore Menu
               </button>
@@ -76,21 +76,21 @@ export function HeroSection({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.12 }}
-              className="w-full sm:w-80 bg-black/45 backdrop-blur-md border border-white/25 p-5 text-white"
+              className="w-full sm:w-84 bg-black/50 backdrop-blur-md border border-white/30 p-6 text-white"
             >
-              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/75 mb-1.5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/85 mb-1.5">
                 {settings.promoBadge || 'LIMITED OFFER'}
               </p>
-              <p className="font-display text-lg font-semibold uppercase tracking-tight leading-snug">
+              <p className="font-display text-xl font-semibold uppercase tracking-tight leading-snug">
                 {settings.promoTitle}
               </p>
-              <p className="text-xs text-white/80 mt-1.5 leading-relaxed">
+              <p className="text-sm text-white/85 mt-1.5 leading-relaxed">
                 {settings.promoSubtitle}
               </p>
               <button
                 type="button"
                 onClick={onBookClick}
-                className="mt-3.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white border-b border-white/70 pb-0.5 hover:border-white transition-colors cursor-pointer"
+                className="mt-4 text-sm font-medium uppercase tracking-[0.14em] text-white border-b border-white/80 pb-0.5 hover:border-white transition-colors cursor-pointer"
               >
                 Reserve Offer
               </button>

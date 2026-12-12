@@ -324,7 +324,7 @@ export function BookingsPage() {
         {/* Filter Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#E4E4E7]">
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
               Status
             </label>
             <select
@@ -341,7 +341,7 @@ export function BookingsPage() {
           </div>
 
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
               Service
             </label>
             <select
@@ -359,7 +359,7 @@ export function BookingsPage() {
           </div>
 
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
               From Date
             </label>
             <input
@@ -371,7 +371,7 @@ export function BookingsPage() {
           </div>
 
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#666666] mb-1.5">
               To Date
             </label>
             <input
@@ -399,7 +399,7 @@ export function BookingsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+                <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-xs uppercase tracking-[0.16em] text-[#666666]">
                   <th className="py-3 px-4 font-semibold">Ref</th>
                   <th className="py-3 px-4 font-semibold">Guest</th>
                   <th className="py-3 px-4 font-semibold">Treatment</th>
@@ -437,7 +437,7 @@ export function BookingsPage() {
                     </td>
                     <td className="py-3 px-4">
                       <span
-                        className={`inline-block px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] border ${
+                        className={`inline-block px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] border ${
                           bk.status === 'confirmed'
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                             : bk.status === 'completed'
@@ -457,7 +457,7 @@ export function BookingsPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedBooking(bk)}
-                        className="px-3 py-1 border border-[#E4E4E7] text-[11px] font-medium uppercase tracking-[0.12em] text-[#111111] hover:border-[#111111] cursor-pointer"
+                        className="px-3 py-1 border border-[#E4E4E7] text-xs font-medium uppercase tracking-[0.12em] text-[#111111] hover:border-[#111111] cursor-pointer"
                       >
                         Manage
                       </button>
@@ -521,7 +521,7 @@ export function BookingsPage() {
                 </div>
                 {selectedBooking.notes && (
                   <div className="pt-2.5 border-t border-[#E4E4E7]">
-                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#666666] mb-0.5">
+                    <div className="text-xs uppercase tracking-[0.14em] text-[#666666] mb-0.5">
                       Guest Notes
                     </div>
                     <p className="text-xs text-[#111111]">{selectedBooking.notes}</p>
@@ -531,7 +531,7 @@ export function BookingsPage() {
 
               {/* Status Actions */}
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2.5">
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2.5">
                   Update Status
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -577,12 +577,12 @@ export function BookingsPage() {
               {/* Reschedule Date & Time */}
               {selectedBooking.status !== 'cancelled' && (
                 <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111]">
+                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#111111]">
                     Reschedule Date &amp; Time
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[10px] uppercase tracking-[0.14em] text-[#666666] mb-1">
+                      <label className="block text-xs uppercase tracking-[0.14em] text-[#666666] mb-1">
                         New Date
                       </label>
                       <input
@@ -593,7 +593,7 @@ export function BookingsPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase tracking-[0.14em] text-[#666666] mb-1">
+                      <label className="block text-xs uppercase tracking-[0.14em] text-[#666666] mb-1">
                         New Time
                       </label>
                       {checkingEditSlots ? (
@@ -654,7 +654,7 @@ export function BookingsPage() {
             <form onSubmit={handleManualSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Service *
                   </label>
                   <select
@@ -672,7 +672,7 @@ export function BookingsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Specialist
                   </label>
                   <select
@@ -692,7 +692,7 @@ export function BookingsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Date *
                   </label>
                   <input
@@ -704,7 +704,7 @@ export function BookingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Time *
                   </label>
                   <input
@@ -716,7 +716,7 @@ export function BookingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Status
                   </label>
                   <select
@@ -731,7 +731,7 @@ export function BookingsPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Guest Full Name *
                 </label>
                 <input
@@ -745,7 +745,7 @@ export function BookingsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Phone *
                   </label>
                   <input
@@ -757,7 +757,7 @@ export function BookingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Email *
                   </label>
                   <input
@@ -771,7 +771,7 @@ export function BookingsPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Notes
                 </label>
                 <textarea

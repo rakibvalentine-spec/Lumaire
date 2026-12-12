@@ -17,14 +17,14 @@ export function TeamSection({ team, loading, onBookWithMember }: TeamSectionProp
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#666666]">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#525252]">
               Our Artisans
             </p>
             <h2 className="font-display font-bold uppercase text-[#111111] tracking-[-0.02em] text-3xl sm:text-5xl mt-2">
               MEET THE TEAM
             </h2>
           </div>
-          <p className="text-sm text-[#666666] max-w-md leading-relaxed">
+          <p className="text-base text-[#4A4A4A] max-w-md leading-relaxed">
             Licensed estheticians, editorial hair colorists, and brow artists
             committed to calm, unhurried care.
           </p>
@@ -55,13 +55,13 @@ export function TeamSection({ team, loading, onBookWithMember }: TeamSectionProp
                 </div>
                 <div className="p-6 flex flex-col flex-1 justify-between">
                   <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#666666]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#525252]">
                       {member.role}
                     </p>
-                    <h3 className="font-display text-xl font-bold uppercase text-[#111111] mt-1">
+                    <h3 className="font-display text-2xl font-bold uppercase text-[#111111] mt-1">
                       {member.name}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-[#666666] leading-relaxed mt-3">
+                    <p className="text-sm sm:text-[15px] text-[#4A4A4A] leading-relaxed mt-3">
                       {member.bio}
                     </p>
                   </div>
@@ -70,10 +70,10 @@ export function TeamSection({ team, loading, onBookWithMember }: TeamSectionProp
                     <button
                       type="button"
                       onClick={() => onBookWithMember(member)}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:underline underline-offset-4 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.12em] text-[#111111] hover:underline underline-offset-4 cursor-pointer"
                     >
                       Book with {member.name.split(' ')[0]}
-                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
                     </button>
                   </div>
                 </div>

@@ -104,7 +104,7 @@ export function AdminLoginPage() {
           <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#111111]">
             {forgotMode ? 'Reset Admin Password' : 'Studio Admin Portal'}
           </h1>
-          <p className="text-xs sm:text-sm text-[#666666] mt-1.5">
+          <p className="text-sm sm:text-base text-[#525252] mt-2">
             {forgotMode
               ? 'Enter your authorized email to receive a password reset link.'
               : 'Restricted access for Lumière Beauty Studio administrators.'}
@@ -114,7 +114,7 @@ export function AdminLoginPage() {
         {(errorMsg || authError) && (
           <div
             role="alert"
-            className="mb-5 p-3.5 bg-red-50 border border-red-200 text-xs sm:text-sm text-red-800"
+            className="mb-5 p-4 bg-red-50 border border-red-200 text-sm text-red-800"
           >
             {errorMsg || authError}
           </div>
@@ -125,12 +125,12 @@ export function AdminLoginPage() {
             <div>
               <label
                 htmlFor="reset-email"
-                className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
+                className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
               >
                 Admin Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#666666] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
+                <Mail className="w-4 h-4 text-[#525252] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
                 <input
                   id="reset-email"
                   type="email"
@@ -138,13 +138,13 @@ export function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@lumierebeautystudio.com"
-                  className="w-full pl-10 pr-4 py-3 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
+                  className="w-full pl-10 pr-4 py-3.5 border border-[#E4E4E7] bg-[#F5F5F6] text-base focus:outline-none focus:border-[#111111] focus:bg-white"
                 />
               </div>
             </div>
 
             {resetSent && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
+              <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-sm text-emerald-800">
                 Reset instructions sent. Check your inbox and spam folder.
               </div>
             )}
@@ -152,7 +152,7 @@ export function AdminLoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-50 text-white text-xs font-medium uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-3.5 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-50 text-white text-sm font-medium uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" strokeWidth={1.5} />}
               <span>Send Reset Email</span>
@@ -165,7 +165,7 @@ export function AdminLoginPage() {
                 setResetSent(false);
                 setErrorMsg(null);
               }}
-              className="w-full py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#666666] hover:text-[#111111] cursor-pointer"
+              className="w-full py-2.5 text-sm font-medium uppercase tracking-[0.12em] text-[#525252] hover:text-[#111111] cursor-pointer"
             >
               Back to Sign In
             </button>
@@ -176,12 +176,12 @@ export function AdminLoginPage() {
               <div>
                 <label
                   htmlFor="admin-email"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
+                  className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2"
                 >
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#666666] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
+                  <Mail className="w-4 h-4 text-[#525252] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
                   <input
                     id="admin-email"
                     type="email"
@@ -189,7 +189,7 @@ export function AdminLoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin@lumierebeautystudio.com"
-                    className="w-full pl-10 pr-4 py-3 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
+                    className="w-full pl-10 pr-4 py-3.5 border border-[#E4E4E7] bg-[#F5F5F6] text-base focus:outline-none focus:border-[#111111] focus:bg-white"
                   />
                 </div>
               </div>
@@ -198,7 +198,7 @@ export function AdminLoginPage() {
                 <div className="flex items-center justify-between mb-2">
                   <label
                     htmlFor="admin-password"
-                    className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111111]"
+                    className="text-xs font-semibold uppercase tracking-[0.14em] text-[#111111]"
                   >
                     Password
                   </label>
@@ -208,13 +208,13 @@ export function AdminLoginPage() {
                       setForgotMode(true);
                       setErrorMsg(null);
                     }}
-                    className="text-xs text-[#666666] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
+                    className="text-sm text-[#525252] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
                   >
                     Forgot password?
                   </button>
                 </div>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#666666] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
+                  <Lock className="w-4 h-4 text-[#525252] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
                   <input
                     id="admin-password"
                     type="password"
@@ -222,7 +222,7 @@ export function AdminLoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-4 py-3 border border-[#E4E4E7] bg-[#F5F5F6] text-sm focus:outline-none focus:border-[#111111] focus:bg-white"
+                    className="w-full pl-10 pr-4 py-3.5 border border-[#E4E4E7] bg-[#F5F5F6] text-base focus:outline-none focus:border-[#111111] focus:bg-white"
                   />
                 </div>
               </div>
@@ -230,7 +230,7 @@ export function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3.5 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-50 text-white text-xs font-medium uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3.5 bg-[#111111] hover:bg-[#2B1E16] disabled:opacity-50 text-white text-sm font-medium uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 {submitting ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -248,7 +248,7 @@ export function AdminLoginPage() {
                 <div className="w-full border-t border-[#E4E4E7]" />
               </div>
               <div className="relative flex justify-center text-xs uppercase tracking-[0.16em]">
-                <span className="bg-white px-3 text-[#666666]">or</span>
+                <span className="bg-white px-3 text-[#525252]">or</span>
               </div>
             </div>
 
@@ -256,7 +256,7 @@ export function AdminLoginPage() {
               type="button"
               disabled={submitting}
               onClick={handleGoogleLogin}
-              className="w-full py-3 px-4 border border-[#E4E4E7] bg-white hover:border-[#111111] text-xs font-medium uppercase tracking-[0.14em] text-[#111111] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-3.5 px-4 border border-[#E4E4E7] bg-white hover:border-[#111111] text-sm font-medium uppercase tracking-[0.14em] text-[#111111] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <span>Continue with Google</span>
             </button>

@@ -180,7 +180,7 @@ export function ReviewsPage() {
                     ))}
                   </div>
                   <span
-                    className={`px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] border ${
+                    className={`px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] border ${
                       rev.approved
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                         : 'bg-[#F5F5F6] text-[#666666] border-[#E4E4E7]'

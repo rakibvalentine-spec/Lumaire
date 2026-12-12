@@ -46,7 +46,7 @@ export function StorySection({ teamCount, onMeetTeam }: StorySectionProps) {
               OF LUMIÈRE
             </h2>
 
-            <div className="mt-7 space-y-4 max-w-md text-sm sm:text-[15px] leading-relaxed text-white/75">
+            <div className="mt-7 space-y-5 max-w-lg text-base sm:text-[17px] leading-relaxed text-white/85">
               <p>
                 Lumière was born from a simple belief: beauty is most powerful
                 when it reflects how you feel inside.
@@ -60,36 +60,36 @@ export function StorySection({ teamCount, onMeetTeam }: StorySectionProps) {
             </div>
 
             {/* Lumière in Numbers */}
-            <div className="mt-10 pt-8 border-t border-white/15">
-              <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-white/60 mb-6">
+            <div className="mt-10 pt-8 border-t border-white/20">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75 mb-6">
                 LUMIÈRE IN NUMBERS
               </p>
 
               <div className="grid grid-cols-3 gap-6">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-white/55">
+                  <p className="text-xs uppercase tracking-[0.12em] text-white/75">
                     Years in Business
                   </p>
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5 tabular-nums">
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5 tabular-nums">
                     5
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-white/55">
+                  <p className="text-xs uppercase tracking-[0.12em] text-white/75">
                     Specialists
                   </p>
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5 tabular-nums">
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5 tabular-nums">
                     {displayTeamCount}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-white/55">
+                  <p className="text-xs uppercase tracking-[0.12em] text-white/75">
                     Area
                   </p>
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5 tabular-nums">
-                    465 <span className="text-sm sm:text-base font-medium">SQ.M</span>
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5 tabular-nums">
+                    465 <span className="text-base sm:text-lg font-medium">SQ.M</span>
                   </p>
                 </div>
               </div>
@@ -99,7 +99,7 @@ export function StorySection({ teamCount, onMeetTeam }: StorySectionProps) {
               <button
                 type="button"
                 onClick={onMeetTeam}
-                className="inline-flex items-center text-sm font-medium text-white border-b border-white/80 pb-0.5 hover:text-white/75 hover:border-white transition-colors cursor-pointer"
+                className="inline-flex items-center text-base font-medium text-white border-b border-white/85 pb-0.5 hover:text-white/80 hover:border-white transition-colors cursor-pointer"
               >
                 Meet Our Specialists
               </button>

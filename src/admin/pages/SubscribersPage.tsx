@@ -71,7 +71,7 @@ export function SubscribersPage() {
         ) : (
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+              <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-xs uppercase tracking-[0.16em] text-[#666666]">
                 <th className="py-3 px-5 font-semibold">Email Address</th>
                 <th className="py-3 px-5 font-semibold text-right">Actions</th>
               </tr>

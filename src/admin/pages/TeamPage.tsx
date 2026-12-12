@@ -164,11 +164,11 @@ export function TeamPage() {
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#666666]">
                       {member.role}
                     </span>
                     <span
-                      className={`px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] border ${
+                      className={`px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] border ${
                         member.active
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                           : 'bg-[#F5F5F6] text-[#666666] border-[#E4E4E7]'
@@ -233,7 +233,7 @@ export function TeamPage() {
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Full Name *
                   </label>
                   <input
@@ -245,7 +245,7 @@ export function TeamPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Role *
                   </label>
                   <input
@@ -259,7 +259,7 @@ export function TeamPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Photo URL *
                 </label>
                 <input
@@ -272,7 +272,7 @@ export function TeamPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Bio *
                 </label>
                 <textarea
@@ -285,7 +285,7 @@ export function TeamPage() {
               </div>
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2">
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2">
                   Working Days
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -310,7 +310,7 @@ export function TeamPage() {
               </div>
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2">
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-2">
                   Services Performed
                 </div>
                 <div className="max-h-36 overflow-y-auto border border-[#E4E4E7] p-3 space-y-1.5 bg-[#F5F5F6]">

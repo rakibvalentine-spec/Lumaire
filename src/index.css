@@ -7,7 +7,7 @@
     --surface-dark: #2B1E16;
     --surface-dark-alt: #3A291F;
     --ink: #111111;
-    --ink-muted: #666666;
+    --ink-muted: #525252;
     --border: #E4E4E7;
     --accent-slate: #6B8696;
     --accent-bronze: #9E7B5B;
@@ -15,8 +15,15 @@
 
   html {
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
     background-color: #FFFFFF;
     color: #111111;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, .font-display {

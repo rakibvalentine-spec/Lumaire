@@ -153,7 +153,7 @@ export function ServicesPage() {
         <div className="bg-white border border-[#E4E4E7] overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-[10px] uppercase tracking-[0.16em] text-[#666666]">
+              <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-xs uppercase tracking-[0.16em] text-[#666666]">
                 <th className="py-3 px-4 font-semibold">Order</th>
                 <th className="py-3 px-4 font-semibold">Service</th>
                 <th className="py-3 px-4 font-semibold">Category</th>
@@ -211,7 +211,7 @@ export function ServicesPage() {
                     <button
                       type="button"
                       onClick={() => handleToggleActive(svc)}
-                      className={`px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] border cursor-pointer ${
+                      className={`px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] border cursor-pointer ${
                         svc.active
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                           : 'bg-[#F5F5F6] text-[#666666] border-[#E4E4E7]'
@@ -267,7 +267,7 @@ export function ServicesPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Service Name *
                 </label>
                 <input
@@ -281,7 +281,7 @@ export function ServicesPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Category *
                   </label>
                   <select
@@ -300,7 +300,7 @@ export function ServicesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Duration (minutes) *
                   </label>
                   <input
@@ -320,7 +320,7 @@ export function ServicesPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Price ($) *
                   </label>
                   <input
@@ -335,7 +335,7 @@ export function ServicesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                     Price Suffix (e.g. &ldquo;+&rdquo;)
                   </label>
                   <input
@@ -350,7 +350,7 @@ export function ServicesPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Image URL *
                 </label>
                 <input
@@ -364,7 +364,7 @@ export function ServicesPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                   Description *
                 </label>
                 <textarea

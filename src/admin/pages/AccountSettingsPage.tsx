@@ -129,7 +129,7 @@ export function AccountSettingsPage() {
           <ShieldCheck className="w-5 h-5" strokeWidth={1.5} />
         </div>
         <div className="min-w-0">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#666666]">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#666666]">
             Signed in administrator
           </div>
           <div className="font-semibold text-base text-[#111111] truncate mt-0.5">
@@ -163,7 +163,7 @@ export function AccountSettingsPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               New Email Address *
             </label>
             <input
@@ -177,7 +177,7 @@ export function AccountSettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Current Password *
             </label>
             <input
@@ -226,7 +226,7 @@ export function AccountSettingsPage() {
 
         <div className="space-y-4">
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
               Current Password *
             </label>
             <input
@@ -242,7 +242,7 @@ export function AccountSettingsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                 New Password (min 8 chars) *
               </label>
               <input
@@ -258,7 +258,7 @@ export function AccountSettingsPage() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] mb-1">
                 Confirm New Password *
               </label>
               <input

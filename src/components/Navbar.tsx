@@ -60,7 +60,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
             <BrandLogo variant={scrolled ? 'dark' : 'light'} compact />
           </a>
 
-          {/* Center Zone: Clean Uppercase Micro-Tracked Links */}
+          {/* Center Zone: Clean Accessible Uppercase Links */}
           <ul className="hidden lg:flex items-center gap-8">
             {NAV_LINKS.map((link) => (
               <li key={link.href} className="shrink-0">
@@ -70,10 +70,10 @@ export function Navbar({ onBookClick }: NavbarProps) {
                     e.preventDefault();
                     handleNavClick(link.href);
                   }}
-                  className={`text-[11px] font-medium uppercase tracking-[0.16em] whitespace-nowrap transition-colors ${
+                  className={`text-sm font-medium uppercase tracking-[0.12em] whitespace-nowrap transition-colors ${
                     scrolled
-                      ? 'text-[#525252] hover:text-[#111111]'
-                      : 'text-white/90 hover:text-white'
+                      ? 'text-[#3F3F46] hover:text-[#111111]'
+                      : 'text-white/95 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -87,10 +87,10 @@ export function Navbar({ onBookClick }: NavbarProps) {
             <button
               type="button"
               onClick={onBookClick}
-              className={`px-5 py-2.5 text-xs font-medium tracking-[0.04em] whitespace-nowrap shrink-0 rounded-[2px] transition-all cursor-pointer ${
+              className={`px-5 py-2.5 text-sm font-medium tracking-[0.02em] whitespace-nowrap shrink-0 rounded-[2px] transition-all cursor-pointer ${
                 scrolled
                   ? 'bg-[#111111] text-white hover:bg-[#2B1E16]'
-                  : 'bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md'
+                  : 'bg-white/15 hover:bg-white/25 text-white border border-white/35 backdrop-blur-md'
               }`}
             >
               Book an Appointment
@@ -110,9 +110,9 @@ export function Navbar({ onBookClick }: NavbarProps) {
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
-              <X className="w-5 h-5" strokeWidth={1.5} />
+              <X className="w-6 h-6" strokeWidth={1.5} />
             ) : (
-              <Menu className="w-5 h-5" strokeWidth={1.5} />
+              <Menu className="w-6 h-6" strokeWidth={1.5} />
             )}
           </button>
         </nav>
@@ -129,7 +129,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className="block py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#111111] hover:text-[#666666] transition-colors"
+                    className="block py-4 text-sm font-medium uppercase tracking-[0.14em] text-[#111111] hover:text-[#525252] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -142,7 +142,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
                 setMobileOpen(false);
                 onBookClick();
               }}
-              className="mt-5 w-full py-3.5 px-5 bg-[#111111] hover:bg-[#2B1E16] text-white text-xs font-medium uppercase tracking-[0.14em] rounded-[2px] transition-colors cursor-pointer"
+              className="mt-5 w-full py-3.5 px-5 bg-[#111111] hover:bg-[#2B1E16] text-white text-sm font-medium uppercase tracking-[0.12em] rounded-[2px] transition-colors cursor-pointer"
             >
               Book an Appointment
             </button>

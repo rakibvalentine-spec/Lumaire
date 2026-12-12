@@ -138,47 +138,47 @@ export function DashboardPage() {
       {/* KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="bg-white border border-[#E4E4E7] p-5">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-[#525252] mb-3">
             <span>Today&apos;s Bookings</span>
             <CalendarCheck className="w-4 h-4 text-[#111111]" strokeWidth={1.5} />
           </div>
           <div className="font-display text-4xl font-bold text-[#111111] tabular-nums">
             {stats.todayCount}
           </div>
-          <div className="text-xs text-[#666666] mt-1.5">{formatDateDisplay(todayISO)}</div>
+          <div className="text-sm text-[#525252] mt-1.5">{formatDateDisplay(todayISO)}</div>
         </div>
 
         <div className="bg-white border border-[#E4E4E7] p-5">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-[#525252] mb-3">
             <span>Pending Confirmation</span>
             <Clock className="w-4 h-4 text-[#2B1E16]" strokeWidth={1.5} />
           </div>
           <div className="font-display text-4xl font-bold text-[#2B1E16] tabular-nums">
             {stats.pendingCount}
           </div>
-          <div className="text-xs text-[#666666] mt-1.5">Awaiting studio review</div>
+          <div className="text-sm text-[#525252] mt-1.5">Awaiting studio review</div>
         </div>
 
         <div className="bg-white border border-[#E4E4E7] p-5">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-[#525252] mb-3">
             <span>This Week&apos;s Bookings</span>
             <CalendarCheck className="w-4 h-4 text-[#111111]" strokeWidth={1.5} />
           </div>
           <div className="font-display text-4xl font-bold text-[#111111] tabular-nums">
             {stats.weekCount}
           </div>
-          <div className="text-xs text-[#666666] mt-1.5">Active scheduled visits</div>
+          <div className="text-sm text-[#525252] mt-1.5">Active scheduled visits</div>
         </div>
 
         <div className="bg-white border border-[#E4E4E7] p-5">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-[#525252] mb-3">
             <span>Completed Revenue</span>
             <DollarSign className="w-4 h-4 text-[#111111]" strokeWidth={1.5} />
           </div>
           <div className="font-display text-4xl font-bold text-[#111111] tabular-nums">
             ${stats.completedRevenue.toLocaleString()}
           </div>
-          <div className="text-xs text-[#666666] mt-1.5">From completed treatments</div>
+          <div className="text-sm text-[#525252] mt-1.5">From completed treatments</div>
         </div>
       </div>
 
@@ -186,57 +186,57 @@ export function DashboardPage() {
       <div className="bg-white border border-[#E4E4E7] overflow-hidden">
         <div className="px-6 py-4 border-b border-[#E4E4E7] flex items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-lg font-bold uppercase text-[#111111]">
+            <h2 className="font-display text-xl font-bold uppercase text-[#111111]">
               Upcoming Appointments
             </h2>
-            <p className="text-xs text-[#666666] mt-0.5">
+            <p className="text-sm text-[#525252] mt-0.5">
               Next pending and confirmed appointments on the studio schedule.
             </p>
           </div>
           <Link
             to="/admin/bookings"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:underline underline-offset-4 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-sm font-medium uppercase tracking-[0.12em] text-[#111111] hover:underline underline-offset-4 whitespace-nowrap"
           >
             <span>Manage All</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         {stats.upcoming.length === 0 ? (
-          <div className="p-10 text-center text-sm text-[#666666]">
+          <div className="p-10 text-center text-base text-[#525252]">
             No upcoming appointments scheduled yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
+            <table className="w-full text-left border-collapse text-sm sm:text-base">
               <thead>
-                <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-[10px] uppercase tracking-[0.16em] text-[#666666]">
-                  <th className="py-3 px-4 font-semibold">Reference</th>
-                  <th className="py-3 px-4 font-semibold">Guest</th>
-                  <th className="py-3 px-4 font-semibold">Service</th>
-                  <th className="py-3 px-4 font-semibold">Specialist</th>
-                  <th className="py-3 px-4 font-semibold">Date &amp; Time</th>
-                  <th className="py-3 px-4 font-semibold">Status</th>
+                <tr className="bg-[#F5F5F6] border-b border-[#E4E4E7] text-xs uppercase tracking-[0.14em] text-[#525252]">
+                  <th className="py-3.5 px-4 font-semibold">Reference</th>
+                  <th className="py-3.5 px-4 font-semibold">Guest</th>
+                  <th className="py-3.5 px-4 font-semibold">Service</th>
+                  <th className="py-3.5 px-4 font-semibold">Specialist</th>
+                  <th className="py-3.5 px-4 font-semibold">Date &amp; Time</th>
+                  <th className="py-3.5 px-4 font-semibold">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4E4E7]">
                 {stats.upcoming.map((bk) => (
                   <tr key={bk.id} className="hover:bg-[#F5F5F6]/70">
-                    <td className="py-3 px-4 font-mono-num text-xs font-semibold text-[#111111]">
+                    <td className="py-3.5 px-4 font-mono-num text-sm font-semibold text-[#111111]">
                       {bk.referenceCode}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-4">
                       <div className="font-medium text-[#111111]">{bk.customerName}</div>
-                      <div className="text-xs text-[#666666]">{bk.customerPhone}</div>
+                      <div className="text-sm text-[#525252]">{bk.customerPhone}</div>
                     </td>
-                    <td className="py-3 px-4 text-[#111111]">{bk.serviceName}</td>
-                    <td className="py-3 px-4 text-[#666666]">{bk.staffName}</td>
-                    <td className="py-3 px-4 tabular-nums text-[#111111]">
+                    <td className="py-3.5 px-4 text-[#111111]">{bk.serviceName}</td>
+                    <td className="py-3.5 px-4 text-[#525252]">{bk.staffName}</td>
+                    <td className="py-3.5 px-4 tabular-nums text-[#111111]">
                       {formatDateDisplay(bk.date)} · {formatTimeDisplay(bk.time)}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-4">
                       <span
-                        className={`inline-block px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] border ${
+                        className={`inline-block px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] border ${
                           bk.status === 'confirmed'
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                             : 'bg-[#2B1E16] text-white border-[#2B1E16]'
@@ -260,7 +260,7 @@ export function DashboardPage() {
             type="button"
             disabled={seeding}
             onClick={handleSeed}
-            className="text-xs text-[#666666] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
+            className="text-sm text-[#525252] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
           >
             {seeding ? 'Seeding...' : 'Re-seed default sample business data'}
           </button>
